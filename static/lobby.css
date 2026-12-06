@@ -821,3 +821,23 @@ button.px-btn-danger {
     box-sizing: border-box;
   }
 }
+
+
+/* settings-group phone fit */
+@media (max-width: 768px) {
+  .settings-group,
+  .settings-group.px-frame,
+  .admin-controls.px-frame,
+  .chat-container.px-frame,
+  #role-summary-container.px-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .lobby-container.px-frame {
+    border-width: 4px;
+  }
+}

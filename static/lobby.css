@@ -1,34 +1,132 @@
-/* --- Version 4.9.2 --- */
+/* --- Version 4.9.2 — Tavern pixel fantasy (palette from tokens.css) --- */
 :root {
-  --bg-body: black;
-  --bg-panel: #111;
-  --bg-item: #222;
-  --text-main: gainsboro;
-  --border-color: #444;
-  --accent-color: darkviolet;
-  --highlight-color: orangered;
+  --px: 4px;
+
+  /* Same hex as tokens.css — order-independent fallback */
+  --px-ink: #1a1020;
+  --px-night: #0d1b2a;
+  --px-deep: #1b2838;
+  --px-wood: #5c3a21;
+  --px-wood-light: #8b5a2b;
+  --px-parchment: #e8d5a3;
+  --px-parchment-dark: #c4a574;
+  --px-cream: #f4e8c8;
+  --px-moss: #3d6b4f;
+  --px-leaf: #6b9e6b;
+  --px-sky: #4a7ab5;
+  --px-moon: #c9d6e8;
+  --px-blood: #a63d3d;
+  --px-gold: #d4a84b;
+  --px-violet: #6b3d8a;
+  --px-ghost: #9eb0c8;
+
+  /* Legacy lobby aliases → pixel palette */
+  --bg-body: var(--px-night);
+  --bg-panel: var(--px-deep);
+  --bg-item: var(--px-wood);
+  --text-main: var(--px-cream);
+  --border-color: var(--px-wood-light);
+  --accent-color: var(--px-gold);
+  --highlight-color: var(--px-blood);
+
+  --px-font: "PixelFantasy", "Courier New", monospace;
+  --px-tap: 44px;
+}
+
+html {
+  overflow-x: hidden;
 }
 
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+  font-family: var(--px-font);
+  overflow-x: hidden;
   background-color: var(--bg-body);
   color: var(--text-main);
   min-height: 100vh;
   margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* --- Pixel contract classes (lobby) --- */
+.px-frame {
+  background-color: var(--px-wood);
+  color: var(--px-ink);
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
+  box-shadow:
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink),
+    inset 0 0 0 var(--px) var(--px-parchment-dark);
+}
+
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--px-tap);
+  min-width: var(--px-tap);
+  padding: var(--px) calc(var(--px) * 3);
+  font-family: var(--px-font);
+  font-size: 14px;
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  background-color: var(--px-parchment);
+  color: var(--px-ink);
+  cursor: pointer;
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
+}
+
+.px-btn:hover:not(:disabled) {
+  background-color: var(--px-cream);
+  border-color: var(--px-gold);
+}
+
+.px-btn:active:not(:disabled) {
+  box-shadow: var(--px) var(--px) 0 0 var(--px-ink);
+  transform: translate(var(--px), var(--px));
+}
+
+.px-btn:disabled {
+  background-color: var(--px-deep);
+  color: var(--px-ghost);
+  border-color: var(--px-wood);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.px-input {
+  font-family: var(--px-font);
+  font-size: 14px;
+  padding: var(--px) calc(var(--px) * 2);
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  background-color: var(--px-cream);
+  color: var(--px-ink);
+  min-height: var(--px-tap);
+  box-sizing: border-box;
+}
+
+.px-sprite {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 /* --- 2. Layout & Containers --- */
 .lobby-container {
-  width: 90%;
+  width: min(90%, calc(100vw - 24px));
   max-width: 1025px;
-  margin: 20px auto;
-  padding: 20px;
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
+  box-sizing: border-box;
+  margin: 12px auto;
+  padding: 16px;
+  background-color: var(--px-wood);
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
   display: grid;
+  box-shadow:
+    calc(var(--px) * 3) calc(var(--px) * 3) 0 0 var(--px-ink),
+    inset 0 0 0 var(--px) var(--px-parchment-dark);
 }
 
 .settings-row {
@@ -40,23 +138,25 @@ body {
 
 .settings-group {
   flex: 1;
-  min-width: 300px;
-  background-color: var(--bg-item);
+  min-width: min(300px, 100%);
+  background-color: var(--px-parchment);
+  color: var(--px-ink);
   padding: 15px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-parchment-dark);
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
 }
 
 .chat-container {
   margin-top: 20px;
-  border-top: 1px solid var(--border-color);
+  border-top: calc(var(--px) * 2) solid var(--px-wood-light);
   padding-top: 15px;
 }
 
 .admin-controls {
   margin-top: 20px;
   padding-top: 10px;
-  border-top: 1px solid var(--border-color);
+  border-top: calc(var(--px) * 2) solid var(--px-wood-light);
 }
 
 /* --- 3. Typography & Text Utilities --- */
@@ -64,13 +164,14 @@ h2,
 h3,
 h4 {
   margin-top: 0;
+  font-family: var(--px-font);
 }
 
 .settings-group h4 {
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: calc(var(--px)) solid var(--px-wood);
   padding-bottom: 8px;
   margin-bottom: 15px;
-  color: var(--accent-color);
+  color: var(--px-ink);
 }
 
 .you {
@@ -79,24 +180,52 @@ h4 {
 
 .exclude-btn {
   margin-left: 15px;
-  color: salmon;
+  color: var(--px-blood);
   cursor: pointer;
   font-weight: normal;
+}
+
+.join-qr-link {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 8px 12px;
+  min-height: var(--px-tap);
+  line-height: 28px;
+  font-family: var(--px-font);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--px-cream);
+  background: var(--px-wood);
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
+  box-shadow:
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--px-ink),
+    inset var(--px) var(--px) 0 var(--px-gold);
+}
+
+.join-qr-link:hover {
+  background-color: var(--px-moon);
+  color: var(--px-ink);
 }
 
 /* --- 4. Inputs & Buttons --- */
 input[type="text"],
 input[type="number"] {
-  padding: 8px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-item);
-  color: var(--text-main);
+  font-family: var(--px-font);
+  font-size: 14px;
+  padding: var(--px) calc(var(--px) * 2);
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  background-color: var(--px-cream);
+  color: var(--px-ink);
+  min-height: var(--px-tap);
+  box-sizing: border-box;
 }
 
 /* Timer specific sizing */
 .timer-input-row input {
   width: 80px;
+  min-height: var(--px-tap);
 }
 #new-game-code-input {
   margin: 8px;
@@ -107,43 +236,65 @@ input[type="number"] {
 }
 
 button {
-  padding: 10px 20px;
-  border-radius: 5px;
-  border: none;
-  background-color: slateblue;
-  color: var(--text-main);
+  font-family: var(--px-font);
+  font-size: 14px;
+  padding: var(--px) calc(var(--px) * 4);
+  min-height: var(--px-tap);
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  background-color: var(--px-parchment);
+  color: var(--px-ink);
   cursor: pointer;
-  transition: background-color 0.2s;
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
 }
 
 button:hover:not(:disabled) {
-  background-color: dodgerblue;
+  background-color: var(--px-cream);
+  border-color: var(--px-gold);
 }
+
+button:active:not(:disabled) {
+  box-shadow: var(--px) var(--px) 0 0 var(--px-ink);
+  transform: translate(var(--px), var(--px));
+}
+
 button:disabled {
-  background-color: #333;
-  color: dimgray;
+  background-color: var(--px-deep);
+  color: var(--px-ghost);
+  border-color: var(--px-wood);
   cursor: not-allowed;
+  box-shadow: none;
 }
+
 #add-player-btn {
   display: none; /* Default hidden, JS toggles this */
-  font-size: 0.8em;
-  padding: 10px;
+  font-size: 12px;
+  padding: var(--px) calc(var(--px) * 2);
+  min-height: var(--px-tap);
   margin: 10px;
-  background-color: seagreen; /* Unique color kept */
-  color: white;
+  background-color: var(--px-moss);
+  color: var(--px-cream);
+  border-color: var(--px-leaf);
 }
+
 #add-player-btn:hover {
-  filter: brightness(1.2);
+  background-color: var(--px-leaf);
+  color: var(--px-ink);
 }
+
 #random-roles-btn {
   width: auto;
   margin-bottom: 5px;
   margin-right: 10px;
-  background-color: var(--accent-color); /* Uses darkviolet var */
-  color: white;
+  background-color: var(--px-violet);
+  color: var(--px-cream);
+  border-color: var(--px-ghost);
 }
+
 #random-roles-btn:hover {
-  filter: brightness(1.2);
+  background-color: var(--px-gold);
+  color: var(--px-ink);
+  border-color: var(--px-wood-light);
 }
 
 /* --- 5. Lists & Chat --- */
@@ -154,18 +305,21 @@ button:disabled {
 #player-list li {
   margin-bottom: 10px;
   list-style-type: none;
-  padding: 8px;
-  background-color: var(--bg-item);
-  border-radius: 5px;
+  padding: var(--px) calc(var(--px) * 2);
+  background-color: var(--px-parchment-dark);
+  color: var(--px-ink);
+  border-radius: 0;
+  border: var(--px) solid var(--px-wood-light);
 }
 
 .chat-messages {
   height: 150px;
   overflow-y: auto;
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
   padding: 10px;
-  background: #111;
+  background: var(--px-cream);
+  color: var(--px-ink);
   margin-bottom: 10px;
   display: flex;
   flex-direction: column-reverse;
@@ -174,13 +328,18 @@ button:disabled {
 .chat-messages div {
   padding-bottom: 5px;
   margin-bottom: 5px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: var(--px) solid var(--px-parchment-dark);
 }
+
 .chat-messages .announcement {
-  color: var(--accent-color);
+  color: var(--px-violet);
+  font-weight: bold;
 }
+
 #chat-form {
   display: flex;
+  align-items: stretch;
+  gap: var(--px);
 }
 
 /* --- 6. Role Tiles (Grid & Cards) --- */
@@ -189,57 +348,68 @@ button:disabled {
   flex-wrap: wrap;
   gap: 15px;
   justify-content: center;
-  padding: 5px;
+  padding: calc(var(--px) * 2);
+  background-color: var(--px-parchment);
+  border: calc(var(--px) * 2) solid var(--px-parchment-dark);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 var(--px) var(--px-cream);
 }
 
 .role-tile {
   position: relative;
-  background-color: #111;
-  border: 1px solid darkgray;
-  border-radius: 5px;
+  background-color: var(--px-cream);
+  border: calc(var(--px) * 2) solid var(--px-parchment-dark);
+  border-radius: 0;
   width: 220px;
   padding: 6px;
   text-align: center;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition:
-    transform 0.2s,
-    background-color 0.2s;
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
+  color: var(--px-ink);
 }
 
 .role-tile:hover {
-  transform: translateY(-4px);
-  background-color: var(--bg-panel);
-  border-color: var(--highlight-color);
+  border-color: var(--px-gold);
+  background-color: var(--px-parchment);
 }
+
 .role-tile.selected {
-  border: 1px solid var(--accent-color);
-  background-color: black;
+  border: calc(var(--px) * 2) solid var(--px-gold);
+  background-color: var(--px-parchment-dark);
+  box-shadow:
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink),
+    inset 0 0 0 var(--px) var(--px-gold);
 }
+
 .role-tile.selected:hover {
-  background-color: var(--bg-panel);
+  background-color: var(--px-parchment);
 }
 
 .role-tile h3 {
   margin: 4px 0 2px;
-  font-size: 1.2em;
-  color: var(--text-main);
+  font-size: 16px;
+  color: var(--px-ink);
   width: 100%;
-  transition: color 0.2s;
+  font-family: var(--px-font);
 }
+
 .role-tile:hover h3 {
-  color: var(--role-color);
+  color: var(--role-color, var(--px-violet));
 }
 
 .role-short-desc {
-  font-size: 0.9em;
+  font-size: 12px;
   font-weight: bold;
   margin: 4px 0 2px;
   line-height: 1.2;
-  color: darkgray;
+  color: var(--px-wood);
+}
+
+.role-tile .px-sprite {
+  margin-bottom: var(--px);
 }
 
 /* Checkbox styling */
@@ -251,26 +421,27 @@ button:disabled {
   right: 8px;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--role-color, #777);
-  border-radius: 5px;
+  border: calc(var(--px) * 2) solid var(--role-color, var(--px-wood-light));
+  border-radius: 0;
   cursor: pointer;
-  background-color: transparent;
-  transition: all 0.2s;
+  background-color: var(--px-cream);
   margin: 0;
 }
+
 .role-tile input[type="checkbox"]:checked {
-  background-color: var(--role-color, #777);
-  box-shadow: 0 0 5px var(--role-color);
+  background-color: var(--role-color, var(--px-wood-light));
+  box-shadow: none;
 }
+
 .role-tile input[type="checkbox"]:checked::after {
   content: "";
   position: absolute;
-  left: 4px;
-  top: 0px;
+  left: 3px;
+  top: 0;
   width: 5px;
   height: 10px;
-  border: solid black;
-  border-width: 0 2px 2px 0;
+  border: solid var(--px-ink);
+  border-width: 0 var(--px) var(--px) 0;
   transform: rotate(45deg);
 }
 
@@ -280,18 +451,19 @@ button:disabled {
   visibility: hidden;
   opacity: 0;
   width: 260px;
-  background-color: var(--bg-item);
-  color: white;
+  background-color: var(--px-deep);
+  color: var(--px-cream);
   text-align: left;
-  border-radius: 5px;
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
   padding: 12px;
   position: absolute;
   z-index: 100;
-  transition: opacity 0.2s;
-  font-size: 0.85rem;
+  font-size: 12px;
   line-height: 1.4;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: calc(var(--px) * 3) calc(var(--px) * 3) 0 0 var(--px-ink);
   pointer-events: none;
+  font-family: var(--px-font);
 }
 
 /* Role Tooltip Position */
@@ -300,25 +472,28 @@ button:disabled {
   left: 50%;
   transform: translateX(-50%);
 }
+
 .role-tooltip::after {
   content: "";
   position: absolute;
   top: 100%;
   left: 50%;
-  margin-left: -5px;
-  border-width: 5px;
+  margin-left: -6px;
+  border-width: 6px;
   border-style: solid;
-  border-color: var(--bg-item) transparent transparent transparent;
+  border-color: var(--px-wood-light) transparent transparent transparent;
 }
+
 .role-tile:hover .role-tooltip {
   visibility: visible;
   opacity: 1;
 }
+
 .tooltip-rating {
   display: block;
   margin-top: 5px;
   padding-top: 5px;
-  border-top: 1px solid #444;
+  border-top: var(--px) solid var(--px-wood-light);
   text-align: right;
 }
 
@@ -327,80 +502,93 @@ button:disabled {
   position: relative;
   display: inline-block;
   cursor: help;
-  font-size: 0.9em;
-  color: var(--text-main);
+  font-size: 12px;
+  color: var(--px-ink);
 }
+
 .legend-tooltip {
   width: 220px;
-  border: 1px solid var(--border-color);
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
   bottom: 125%;
   left: 50%;
   transform: translateX(-50%);
 }
+
 .legend-tooltip::after {
   content: "";
   position: absolute;
   top: 100%;
   left: 50%;
-  margin-left: -5px;
-  border-width: 5px;
+  margin-left: -6px;
+  border-width: 6px;
   border-style: solid;
-  border-color: var(--bg-item) transparent transparent transparent;
+  border-color: var(--px-deep) transparent transparent transparent;
 }
+
 .rating-legend-wrapper:hover .legend-tooltip {
   visibility: visible;
   opacity: 1;
 }
+
 .legend-item {
   display: flex;
   align-items: center;
   margin-top: 4px;
-  font-size: 0.85em;
+  font-size: 12px;
 }
+
 .legend-item .dot {
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: 0;
   margin-right: 8px;
   display: inline-block;
+  border: var(--px) solid var(--px-ink);
 }
 
 /* --- 8. Timer & Misc --- */
 .timer-setting {
   margin-bottom: 10px;
 }
+
 .timer-setting label {
   display: inline-block;
   width: 150px;
 }
+
 .timer-input-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
 }
+
 #role-summary-container {
-  background-color: var(--bg-item);
+  background-color: var(--px-cream);
+  background-image: none;
   padding: 10px;
   margin: 10px 0;
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  color: var(--text-main);
+  border: calc(var(--px) * 2) solid var(--px-parchment-dark);
+  border-radius: 0;
+  color: var(--px-ink);
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
 }
 
 #role-summary-container strong {
-  color: var(--accent-color);
+  color: var(--px-wood);
 }
 
 /* Refined .settings-group (Uses variables now) */
 .settings-group {
   flex: 1;
-  min-width: 300px;
-  background-color: var(--bg-item); /* Replaces #2c2c2c */
+  min-width: min(300px, 100%);
+  background-color: var(--px-parchment);
+  color: var(--px-ink);
   padding: 15px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color); /* Replaces #444 */
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-parchment-dark);
 }
+
 .settings-group label {
   display: flex;
   align-items: center;
@@ -409,9 +597,247 @@ button:disabled {
   cursor: pointer;
 }
 
+.settings-group input[type="checkbox"],
+.settings-group input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--px-gold);
+}
+
+/* Danger / yes / no hooks when classes applied in markup */
+.px-btn-danger,
+button.px-btn-danger {
+  background-color: var(--px-blood);
+  color: var(--px-cream);
+  border-color: var(--px-ink);
+}
+
+.px-btn-yes {
+  background-color: var(--px-leaf);
+  color: var(--px-ink);
+  border-color: var(--px-moss);
+}
+
+.px-btn-no {
+  background-color: var(--px-parchment-dark);
+  color: var(--px-ink);
+  border-color: var(--px-blood);
+}
+
 /* --- 9. Responsive --- */
 @media (max-width: 768px) {
   .lobby-container {
-    grid-template-columns: 1fr;
+    width: calc(100vw - 16px);
+    max-width: 100%;
+    margin: 8px auto;
+    padding: 12px;
+    box-shadow: none;
+  }
+
+  .settings-row {
+    flex-direction: column;
+  }
+
+  .settings-group {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .role-tile {
+    width: 100%;
+    max-width: 100%;
+  }
+  .role-tooltip,
+  .legend-tooltip {
+    width: min(260px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    left: 0;
+    right: auto;
+  }
+
+
+  button,
+  .px-btn,
+  .join-qr-link {
+    min-width: var(--px-tap);
+  }
+
+  #player-list li {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .source-footer {
+    width: 100%;
+    max-width: 100vw;
+    padding: 8px 12px;
+  }
+
+  .source-footer a {
+    display: inline;
+    white-space: normal;
+    word-break: break-all;
+  }
+}
+
+
+.source-footer {
+  max-width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  color: var(--px-muted);
+  font-size: 12px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.source-footer a {
+  color: var(--px-gold);
+}
+
+
+/* Force fit on narrow phones */
+@media (max-width: 768px) {
+  body.px-scene-day,
+  body.px-scene-night {
+    padding: 0;
+    margin: 0;
+  }
+  .lobby-container.px-frame,
+  .lobby-container {
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    border-left: none;
+    border-right: none;
+  }
+  #roles-grid,
+  .chat-container,
+  .admin-controls,
+  .settings-row,
+  #player-list,
+  #player-list li,
+  #role-summary-container,
+  .source-footer {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #role-summary-container,
+  #role-summary-container * {
+    color: var(--px-ink) !important;
+  }
+  #role-summary-text {
+    color: var(--px-ink) !important;
+  }
+}
+
+
+/* lobby-container overflow clip */
+.lobby-container {
+  overflow-x: hidden;
+}
+.lobby-container h2,
+.lobby-container h3,
+.lobby-container h4,
+.lobby-container p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+.chat-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+.chat-form input,
+.chat-form .px-input {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+}
+.chat-form button {
+  flex: 0 0 auto;
+}
+@media (max-width: 768px) {
+  .lobby-container * {
+    max-width: 100%;
+  }
+  .role-tile {
+    width: calc(50% - 8px) !important;
+    min-width: 0 !important;
+  }
+  #roles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+
+/* mobile pixel font scale */
+@media (max-width: 768px) {
+  body {
+    font-size: 11px;
+  }
+  .lobby-container h2 {
+    font-size: 14px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .lobby-container h3,
+  .lobby-container h4 {
+    font-size: 12px;
+    white-space: normal;
+  }
+  #role-summary-container {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  #player-list li {
+    font-size: 11px;
+  }
+}
+
+
+/* min-width shrink fix */
+.lobby-container,
+.lobby-container *,
+#player-list,
+#player-list li,
+#role-summary-container,
+.chat-container,
+.admin-controls,
+.settings-group {
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .lobby-container {
+    display: block;
+  }
+  .lobby-container > * {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+
+/* settings-group phone fit */
+@media (max-width: 768px) {
+  .settings-group,
+  .settings-group.px-frame,
+  .admin-controls.px-frame,
+  .chat-container.px-frame,
+  #role-summary-container.px-frame {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .lobby-container.px-frame {
+    border-width: 4px;
   }
 }

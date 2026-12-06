@@ -1,31 +1,176 @@
-/* --- Version 5.1.0 --- */
+/* --- Version 5.1.0 — Pixel fantasy skin --- */
 :root {
-  --bg-body: black;
-  --bg-panel: #111;
-  --bg-item: #222;
-  --text-main: gainsboro;
-  --text-muted: darkgray;
-  --border-color: #444;
+  --px: 4px;
 
-  --accent-color: darkviolet;
-  --highlight-color: royalblue;
-  --danger-color: crimson;
-  --warning-color: orangered;
-  --success-color: mediumseagreen;
-  --gold-color: gold;
+  /* 16-color palette (from tokens.css) */
+  --px-ink: #1a1020;
+  --px-night: #0d1b2a;
+  --px-deep: #1b2838;
+  --px-wood: #5c3a21;
+  --px-wood-light: #8b5a2b;
+  --px-parchment: #e8d5a3;
+  --px-parchment-dark: #c4a574;
+  --px-cream: #f4e8c8;
+  --px-moss: #3d6b4f;
+  --px-leaf: #6b9e6b;
+  --px-sky: #4a7ab5;
+  --px-moon: #c9d6e8;
+  --px-blood: #a63d3d;
+  --px-gold: #d4a84b;
+  --px-violet: #6b3d8a;
+  --px-ghost: #9eb0c8;
+
+  --px-bg: var(--px-night);
+  --px-panel: var(--px-deep);
+  --px-text: var(--px-cream);
+  --px-muted: var(--px-ghost);
+  --px-accent: var(--px-gold);
+  --px-danger: var(--px-blood);
+  --px-success: var(--px-leaf);
+  --px-border: var(--px-wood-light);
+  --px-font: "PixelFantasy", "Courier New", monospace;
+  --px-tap: 44px;
+
+  /* Legacy aliases → pixel tokens */
+  --bg-body: var(--px-night);
+  --bg-panel: var(--px-deep);
+  --bg-item: var(--px-wood);
+  --text-main: var(--px-cream);
+  --text-muted: var(--px-ghost);
+  --border-color: var(--px-wood-light);
+  --accent-color: var(--px-gold);
+  --highlight-color: var(--px-sky);
+  --danger-color: var(--px-blood);
+  --warning-color: var(--px-gold);
+  --success-color: var(--px-leaf);
+  --gold-color: var(--px-gold);
 }
 
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+  font-family: var(--px-font);
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg-body);
-  color: var(--text-main);
+  background-color: var(--px-night);
+  color: var(--px-cream);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* --- Pixel contract: frames, scenes, sprites --- */
+.px-frame {
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  background-color: var(--px-deep);
+  background-image: url("/static/pixel/scenes/wood.svg");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+  box-shadow:
+    inset 0 0 0 var(--px) var(--px-wood),
+    inset 0 0 0 calc(var(--px) * 2) var(--px-parchment-dark),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
+}
+
+.px-btn,
+button.px-btn {
+  border-radius: 0;
+  min-height: var(--px-tap);
+  min-width: var(--px-tap);
+  padding: var(--px) calc(var(--px) * 3);
+  font-family: var(--px-font);
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--px-cream);
+  background-color: var(--px-sky);
+  border: var(--px) solid var(--px-wood-light);
+  box-shadow:
+    inset 0 calc(-1 * var(--px)) 0 0 var(--px-deep),
+    calc(var(--px)) calc(var(--px)) 0 0 var(--px-ink);
+  image-rendering: pixelated;
+}
+
+.px-btn:hover:not(:disabled) {
+  background-color: var(--px-moon);
+  color: var(--px-ink);
+}
+
+.px-btn:active:not(:disabled) {
+  box-shadow: inset var(--px) var(--px) 0 0 var(--px-ink);
+  transform: translate(var(--px), var(--px));
+}
+
+.px-btn-danger {
+  background-color: var(--px-blood);
+  border-color: var(--px-parchment-dark);
+  color: var(--px-cream);
+}
+
+.px-btn-danger:hover:not(:disabled) {
+  background-color: #c04a4a;
+  color: var(--px-cream);
+}
+
+.px-btn-yes {
+  background-color: var(--px-leaf);
+  border-color: var(--px-moss);
+  color: var(--px-ink);
+}
+
+.px-btn-yes:hover:not(:disabled) {
+  background-color: var(--px-moss);
+  color: var(--px-cream);
+}
+
+.px-btn-no {
+  background-color: var(--px-blood);
+  border-color: var(--px-wood);
+  color: var(--px-cream);
+}
+
+.px-btn-no:hover:not(:disabled) {
+  background-color: #8b3030;
+}
+
+.px-input,
+input.px-input,
+select.px-input,
+textarea.px-input {
+  border-radius: 0;
+  font-family: var(--px-font);
+  font-size: 14px;
+  min-height: var(--px-tap);
+  padding: var(--px) calc(var(--px) * 2);
+  color: var(--px-ink);
+  background-color: var(--px-parchment);
+  border: var(--px) solid var(--px-wood-light);
+  box-shadow: inset var(--px) var(--px) 0 0 var(--px-parchment-dark);
+  image-rendering: pixelated;
+}
+
+.px-sprite {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+.px-scene-night {
+  background-color: var(--px-night);
+  background-image: url("/static/pixel/scenes/night-sky.svg");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  image-rendering: pixelated;
+}
+
+.px-scene-day {
+  background-color: var(--px-sky);
+  background-image: url("/static/pixel/scenes/day-meadow.svg");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  image-rendering: pixelated;
 }
 
 /* --- 2. Layout & Panels --- */
@@ -43,7 +188,7 @@ body {
 
 .side-panel {
   width: 250px;
-  border-left: 1px solid var(--border-color);
+  border-left: var(--px) solid var(--px-wood-light);
   padding-left: 20px;
   flex-shrink: 0;
   display: flex;
@@ -57,17 +202,25 @@ body {
 .role-display,
 .confirm-box,
 .game-over-box {
-  background-color: var(--bg-panel);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 10px; /* Standardized padding */
+  background-color: var(--px-deep);
+  background-image: url("/static/pixel/scenes/parchment.svg");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
+  padding: 10px;
+  box-shadow:
+    inset 0 0 0 var(--px) var(--px-wood),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
+  color: var(--px-ink);
 }
 
 .action-area {
   min-height: 100px;
   padding: 15px;
   text-align: center;
-  margin-bottom: 20px; /* Spacing */
+  margin-bottom: 20px;
 }
 
 .role-display {
@@ -79,13 +232,13 @@ body {
 #pnp-hub,
 #pnp-overlay,
 #game-over-screen {
-  display: none; /* Flex when active */
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 100; /* Standard high z-index */
+  z-index: 100;
   flex-direction: column;
   padding-top: 30px;
   justify-content: flex-start;
@@ -93,18 +246,31 @@ body {
 }
 
 #pnp-hub {
-  background-color: #111;
+  background-color: var(--px-night);
+  background-image: url("/static/pixel/scenes/night-sky.svg");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  image-rendering: pixelated;
   z-index: 10;
   padding: 20px;
+  color: var(--px-cream);
 }
+
 #pnp-overlay {
-  background: rgba(0, 0, 0, 0.95);
+  background-color: var(--px-ink);
   z-index: 2000;
   text-align: center;
+  color: var(--px-cream);
 }
+
 #game-over-screen {
-  background-color: black;
+  background-color: var(--px-night);
+  background-image: url("/static/pixel/scenes/night-sky.svg");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  image-rendering: pixelated;
   overflow-y: auto;
+  color: var(--px-cream);
 }
 
 /* PnP Specifics */
@@ -125,7 +291,7 @@ body {
 
 .pnp-footer {
   margin-top: 20px;
-  border-top: 1px solid var(--border-color);
+  border-top: var(--px) solid var(--px-wood-light);
   padding-top: 15px;
   width: 100%;
   text-align: center;
@@ -133,227 +299,300 @@ body {
 
 /* Overlay Boxes */
 .confirm-box {
-  border: 2px solid var(--accent-color);
+  border: calc(var(--px) * 2) solid var(--px-gold);
   max-width: 440px;
   width: 90%;
   padding: 40px;
+  color: var(--px-ink);
 }
+
 .game-over-box {
-  border: 1px solid var(--accent-color);
+  border: calc(var(--px) * 2) solid var(--px-gold);
   max-width: 500px;
   width: 90%;
   text-align: center;
   margin: 20px auto;
-  border-radius: 12px;
+  border-radius: 0;
+  color: var(--px-ink);
 }
 
 /* --- 4. Typography --- */
 h2,
 h4 {
   margin-top: 0;
+  font-family: var(--px-font);
+}
+
+h1 {
+  color: var(--px-gold);
+  margin: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: var(--px-font);
+  text-shadow: calc(var(--px)) calc(var(--px)) 0 var(--px-ink);
+  animation: title-bob 3s infinite alternate;
+}
+
+@keyframes title-bob {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(calc(var(--px) * -1));
+  }
 }
 
 .phase-display {
-  font-size: 1.5em;
+  font-size: 1.25em;
   font-weight: bold;
   text-align: center;
   margin-bottom: 10px;
   text-transform: capitalize;
-  color: var(--accent-color);
+  color: var(--px-gold);
 }
 
 .timer-display {
   font-size: 1.2em;
   text-align: center;
-  color: var(--gold-color);
+  color: var(--px-gold);
   margin-bottom: 20px;
 }
 
 .announcement {
-  color: var(--accent-color);
+  color: var(--px-violet);
   font-weight: bold;
 }
+
 .ghost-chat {
-  color: var(--accent-color);
+  color: var(--px-ghost);
   font-style: italic;
 }
+
 .vote-summary {
   font-size: 0.9em;
-  color: var(--text-muted);
+  color: var(--px-muted);
 }
 
-/* PnP Headers (formerly inline) */
 #pnp-hub h2 {
   margin-top: 0;
-  color: var(--accent-color);
+  color: var(--px-gold);
 }
+
 #pnp-hub p {
-  color: var(--text-muted);
+  color: var(--px-muted);
 }
 
 /* --- 5. Buttons & Inputs --- */
 button {
   cursor: pointer;
-  border: none;
+  border-radius: 0;
+  font-family: var(--px-font);
 }
 
-/* Big Buttons (PnP, Overlays) */
 .big-btn {
   width: 70%;
+  min-height: var(--px-tap);
   padding: 15px;
   margin-top: 10px;
   font-size: 1.1em;
-  background: var(--highlight-color);
-  color: white;
-  border: 1px solid white;
-  border-radius: 5px;
+  background: var(--px-sky);
+  color: var(--px-cream);
+  border: var(--px) solid var(--px-wood-light);
+  border-radius: 0;
+  box-shadow: calc(var(--px)) calc(var(--px)) 0 0 var(--px-ink);
 }
+
 .big-btn:hover {
-  border: 1px solid black;
-  transform: scale(0.98);
+  background: var(--px-moon);
+  color: var(--px-ink);
+  border-color: var(--px-gold);
 }
+
+.big-btn:active {
+  transform: translate(var(--px), var(--px));
+  box-shadow: none;
+}
+
 .big-btn.cancel {
-  background: var(--danger-color);
+  background: var(--px-blood);
 }
+
 .big-btn.danger {
-  background-color: var(--accent-color);
+  background-color: var(--px-violet);
 }
+
 .big-btn.danger:hover {
-  background-color: red;
+  background-color: var(--px-blood);
+  color: var(--px-cream);
 }
 
 .big-btn.secondary {
-  background: #444;
+  background: var(--px-wood);
   padding: 10px;
-}
-.big-btn.secondary:hover {
-  border: 1px solid darkorchid;
-  color: var(--warning-color);
+  color: var(--px-cream);
 }
 
-/* PnP Grid Buttons */
+.big-btn.secondary:hover {
+  border-color: var(--px-gold);
+  color: var(--px-gold);
+}
+
 #return-to-lobby-btn,
 .pnp-btn {
+  min-height: var(--px-tap);
   padding: 10px;
-  background-color: black;
-  color: white;
-  border: 1px solid var(--accent-color);
-  border-radius: 8px;
+  background-color: var(--px-deep);
+  color: var(--px-cream);
+  border: var(--px) solid var(--px-gold);
+  border-radius: 0;
   font-size: 1.1em;
   text-align: center;
-  transition:
-    transform 0.2s,
-    background-color 0.2s;
-}
-#return-to-lobby-btn:hover,
-.pnp-btn:hover {
-  color: white; /* White text pops better against the glow */
-  background-color: #2a0a3a; /* Deep purple/black background */
-  border: 1px solid #d500f9; /* Bright neon purple border */
-  /* The Cool Purple Glow */
-  box-shadow:
-    0 0 10px #d500f9,
-    0 0 20px #aa00ff,
-    0 0 40px #aa00ff;
-}
-.pnp-btn.dead {
-  opacity: 0.5;
-  text-decoration: line-through;
-  background-color: #111;
-  border-color: lightgray;
+  box-shadow: calc(var(--px)) calc(var(--px)) 0 0 var(--px-ink);
 }
 
-/* Specific ID Buttons */
+#return-to-lobby-btn:hover,
+.pnp-btn:hover {
+  color: var(--px-ink);
+  background-color: var(--px-parchment);
+  border-color: var(--px-wood-light);
+  box-shadow:
+    calc(var(--px)) calc(var(--px)) 0 0 var(--px-ink),
+    inset 0 0 0 var(--px) var(--px-gold);
+}
+
+.pnp-btn.dead {
+  opacity: 0.55;
+  text-decoration: line-through;
+  background-color: var(--px-ink);
+  border-color: var(--px-ghost);
+  color: var(--px-ghost);
+}
+
 #pnp-return-btn {
   margin-bottom: 15px;
   padding: 8px;
+  min-height: var(--px-tap);
   width: auto;
-  border: 1px solid var(--accent-color);
+  border: var(--px) solid var(--px-gold);
   align-self: center;
   text-align: center;
-}
-#return-to-lobby-btn:disabled {
-  background-color: #444;
-  cursor: not-allowed;
+  background: var(--px-deep);
+  color: var(--px-cream);
 }
 
-/* Action Area Controls */
+#return-to-lobby-btn:disabled {
+  background-color: var(--px-wood);
+  color: var(--px-ghost);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .action-area select,
 .action-area button {
   font-size: 1.1em;
   margin: 10px 5px;
   padding: 8px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-item);
-  color: var(--text-main);
+  min-height: var(--px-tap);
+  border-radius: 0;
+  border: var(--px) solid var(--px-wood-light);
+  background-color: var(--px-parchment);
+  color: var(--px-ink);
+  font-family: var(--px-font);
+  box-shadow: calc(var(--px)) calc(var(--px)) 0 0 var(--px-ink);
 }
+
 .action-area button {
-  background-color: slateblue;
+  background-color: var(--px-sky);
+  color: var(--px-cream);
 }
+
 .action-area button:hover:not(:disabled) {
-  background-color: var(--highlight-color);
+  background-color: var(--px-moon);
+  color: var(--px-ink);
 }
+
 .action-area button:disabled {
-  background-color: #333;
-  color: dimgray;
+  background-color: var(--px-wood);
+  color: var(--px-ghost);
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .vote-btn-yes {
-  background-color: var(--success-color) !important;
-}
-.vote-btn-yes:hover {
-  background-color: seagreen !important;
-}
-.vote-btn-no {
-  background-color: var(--danger-color) !important;
-}
-.vote-btn-no:hover {
-  background-color: tomato !important;
+  background-color: var(--px-leaf) !important;
+  color: var(--px-ink) !important;
+  border-color: var(--px-moss) !important;
 }
 
-/* Admin Buttons */
+.vote-btn-yes:hover {
+  background-color: var(--px-moss) !important;
+  color: var(--px-cream) !important;
+}
+
+.vote-btn-no {
+  background-color: var(--px-blood) !important;
+  color: var(--px-cream) !important;
+}
+
+.vote-btn-no:hover {
+  background-color: #8b3030 !important;
+}
+
 #admin-controls-ingame {
   text-align: center;
-} /* Moved display:none to inline HTML style or JS default */
+}
+
 #admin-controls-ingame button {
   margin: 5px auto;
   width: 65%;
+  min-height: var(--px-tap);
   display: block;
-  background-color: slategray;
+  background-color: var(--px-wood);
+  color: var(--px-cream);
+  border: var(--px) solid var(--px-wood-light);
+  border-radius: 0;
 }
+
 .btn-active {
-  background-color: var(--warning-color) !important;
+  background-color: var(--px-gold) !important;
+  color: var(--px-ink) !important;
 }
 
 /* --- 6. Lists & Chat --- */
 .player-list {
   padding-left: 0;
 }
+
 .player-list li {
   display: flex;
   justify-content: space-between;
   align-items: center;
   list-style-type: none;
   padding: 8px;
-  border-radius: 5px;
+  border-radius: 0;
   margin-bottom: 5px;
-  background-color: var(--bg-item);
+  background-color: var(--px-wood);
+  border: var(--px) solid var(--px-wood-light);
+  color: var(--px-cream);
+  min-height: var(--px-tap);
 }
+
 .player-list li.dead {
   text-decoration: line-through;
-  color: lightslategray;
-  background-color: var(--bg-item);
+  color: var(--px-ghost);
+  background-color: var(--px-deep);
+  border-color: var(--px-ghost);
+  opacity: 0.75;
 }
 
 .accusation-count {
   font-size: 0.9em;
   font-weight: bold;
-  background-color: var(--warning-color);
-  color: white;
+  background-color: var(--px-gold);
+  color: var(--px-ink);
   padding: 2px 6px;
-  border-radius: 10px;
+  border-radius: 0;
+  border: var(--px) solid var(--px-wood);
   margin-left: auto;
 }
 
@@ -364,23 +603,33 @@ button {
   display: flex;
   flex-direction: column-reverse;
 }
+
 .log-panel {
   height: 200px;
   margin-top: 20px;
-  background-color: #1e1e1e;
+  background-color: var(--px-deep);
+  background-image: none;
+  color: var(--px-cream);
 }
+
 .chat-messages {
   height: 150px;
   margin-bottom: 10px;
-  background-color: #1e1e1e;
-} /* Explicit bg for chat contrast */
+  background-color: var(--px-deep);
+  background-image: none;
+  color: var(--px-cream);
+}
+
 .game-over-log {
   height: 150px;
-  background: #111;
+  background: var(--px-ink);
   padding: 10px;
   margin-top: 15px;
   text-align: left;
   font-size: 0.9em;
+  color: var(--px-cream);
+  border: var(--px) solid var(--px-wood-light);
+  border-radius: 0;
 }
 
 .log-panel div,
@@ -388,14 +637,15 @@ button {
 .game-over-log div {
   padding-bottom: 5px;
   margin-bottom: 5px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: var(--px) solid var(--px-wood-light);
 }
 
 .private-msg {
-  background-color: var(--bg-panel);
-  border-left: 3px solid var(--accent-color);
+  background-color: var(--px-violet);
+  border-left: calc(var(--px) * 2) solid var(--px-gold);
   padding: 5px;
   margin-left: 5px;
+  color: var(--px-cream);
 }
 
 .chat-container {
@@ -403,54 +653,31 @@ button {
   display: flex;
   flex-direction: column;
 }
+
 .chat-form {
   display: flex;
 }
+
 .chat-input {
   flex-grow: 1;
   margin-right: 10px;
   padding: 8px;
-  border-radius: 5px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-item);
-  color: white;
+  min-height: var(--px-tap);
+  border-radius: 0;
+  border: var(--px) solid var(--px-wood-light);
+  background: var(--px-parchment);
+  color: var(--px-ink);
+  font-family: var(--px-font);
+  box-shadow: inset var(--px) var(--px) 0 0 var(--px-parchment-dark);
 }
 
-h1 {
-  color: white;
-  margin: 10px;
-  font-size: 1.5rem;
-  font-weight: bold;
-  /* Initial state */
-  text-shadow:
-    0 0 5px darkviolet,
-    0 0 10px darkviolet,
-    0 0 20px darkviolet,
-    0 0 40px darkviolet;
-  animation: neon-pulse 3s infinite alternate;
-}
-@keyframes neon-pulse {
-  0% {
-    text-shadow:
-      0 0 5px darkviolet,
-      0 0 10px darkviolet,
-      0 0 20px darkviolet,
-      0 0 40px darkviolet;
-  }
-  100% {
-    text-shadow:
-      0 0 2px darkviolet,
-      0 0 5px darkviolet,
-      0 0 10px darkviolet,
-      0 0 20px darkviolet;
-    opacity: 0.7; /* Slight dimming for effect */
-  }
-}
 /* --- 7. Misc & Mobile --- */
 hr {
-  border-color: var(--border-color);
+  border: none;
+  border-top: var(--px) solid var(--px-wood-light);
   margin: 20px 0;
 }
+
 .pnp-hidden {
   display: none !important;
 }
@@ -464,26 +691,30 @@ hr {
   margin-right: auto;
   text-align: center;
 }
+
 #final-roles-list li {
-  background-color: var(--bg-item);
+  background-color: var(--px-parchment);
+  color: var(--px-ink);
   padding: 10px;
   margin-bottom: 8px;
-  border-radius: 5px;
+  border-radius: 0;
+  border: var(--px) solid var(--px-wood-light);
 }
 
-/* Tooltip */
 #my-role-display {
   position: relative;
   display: inline-block;
   cursor: help;
 }
+
 #my-role-tooltip {
   visibility: hidden;
   width: 300px;
-  background-color: rgba(0, 0, 0, 0.9);
-  color: white;
+  background-color: var(--px-ink);
+  color: var(--px-cream);
   text-align: center;
-  border-radius: 6px;
+  border-radius: 0;
+  border: calc(var(--px) * 2) solid var(--px-gold);
   padding: 15px;
   position: absolute;
   z-index: 1000;
@@ -491,10 +722,13 @@ hr {
   left: 50%;
   transform: translateX(-60%);
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.2s;
   font-size: 1rem;
+  font-family: var(--px-font);
   pointer-events: none;
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-wood);
 }
+
 #my-role-display:hover #my-role-tooltip {
   visibility: visible;
   opacity: 1;
@@ -505,16 +739,28 @@ hr {
     align-items: flex-start;
     padding-top: 15px;
   }
+
   .game-container {
     flex-direction: column;
     gap: 0;
   }
+
   .side-panel {
     width: 100%;
     border-left: none;
-    border-top: 1px solid var(--border-color);
+    border-top: var(--px) solid var(--px-wood-light);
     padding-left: 0;
     padding-top: 20px;
     margin-top: 20px;
+  }
+
+  .big-btn,
+  .pnp-btn,
+  #return-to-lobby-btn,
+  .action-area button,
+  .action-area select,
+  .chat-input,
+  .chat-form button {
+    min-height: var(--px-tap);
   }
 }

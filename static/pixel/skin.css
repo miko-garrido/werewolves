@@ -1,0 +1,134 @@
+/* Pixel fantasy skin entrypoint — imports shared tokens + font face.
+   Page-specific styles live in lobby.css / game.css / inline template styles. */
+@import url("./tokens.css");
+@import url("./type.css");
+
+.px-sprite {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.px-scene-night {
+  background-color: var(--px-night);
+  background-image: url("./scenes/night-sky.svg");
+  background-size: 64px 64px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+
+.px-scene-day {
+  background-color: var(--px-sky);
+  background-image: url("./scenes/day-meadow.svg");
+  background-size: 64px 64px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+
+.px-frame {
+  background-color: var(--px-deep);
+  background-image: url("./scenes/wood.svg");
+  background-size: 64px 64px;
+  background-repeat: repeat;
+  border: var(--px-frame-border);
+  border-radius: 0;
+  box-shadow:
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--px-ink),
+    inset var(--px) var(--px) 0 var(--px-wood-light);
+  color: var(--px-text);
+}
+
+.px-btn {
+  font-family: var(--px-font);
+  font-size: 12px;
+  min-height: var(--px-tap);
+  min-width: var(--px-tap);
+  padding: 8px 16px;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
+  background: var(--px-wood);
+  color: var(--px-cream);
+  cursor: pointer;
+  image-rendering: pixelated;
+  box-shadow:
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--px-ink),
+    inset var(--px) var(--px) 0 var(--px-gold);
+}
+
+.px-btn:hover:not(:disabled) {
+  background: var(--px-wood-light);
+  color: var(--px-ink);
+}
+
+.px-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.px-btn-danger {
+  background: var(--px-blood);
+  border-color: var(--px-gold);
+  color: var(--px-cream);
+}
+
+.px-btn-yes {
+  background: var(--px-moss);
+  border-color: var(--px-leaf);
+  color: var(--px-cream);
+}
+
+.px-btn-no {
+  background: var(--px-sky);
+  border-color: var(--px-moon);
+  color: var(--px-cream);
+}
+
+.px-input {
+  font-family: var(--px-font);
+  font-size: 12px;
+  min-height: var(--px-tap);
+  padding: 8px 12px;
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
+  background: var(--px-ink);
+  color: var(--px-cream);
+  box-sizing: border-box;
+}
+
+.px-input:focus {
+  outline: calc(var(--px)) solid var(--px-gold);
+  outline-offset: 0;
+}
+
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+.source-footer {
+  max-width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  color: var(--px-muted);
+  font-size: 12px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.source-footer a {
+  color: var(--px-gold);
+}
+
+
+@media (max-width: 768px) {
+  .px-frame {
+    box-shadow: none;
+    max-width: 100%;
+  }
+  .px-btn {
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#1b2838"/>
+  <!-- cranium -->
+  <rect x="13" y="4" width="6" height="2" fill="#f4e8c8"/>
+  <rect x="11" y="6" width="10" height="2" fill="#f4e8c8"/>
+  <rect x="9" y="8" width="14" height="2" fill="#f4e8c8"/>
+  <rect x="8" y="10" width="16" height="2" fill="#f4e8c8"/>
+  <rect x="7" y="12" width="18" height="4" fill="#f4e8c8"/>
+  <rect x="7" y="16" width="18" height="3" fill="#e8d5a3"/>
+  <rect x="8" y="19" width="16" height="2" fill="#e8d5a3"/>
+  <rect x="9" y="21" width="14" height="2" fill="#f4e8c8"/>
+  <!-- skull shadow / cheekbones -->
+  <rect x="7" y="12" width="1" height="7" fill="#c4a574"/>
+  <rect x="24" y="12" width="1" height="7" fill="#c4a574"/>
+  <rect x="8" y="10" width="1" height="2" fill="#c4a574"/>
+  <rect x="23" y="10" width="1" height="2" fill="#c4a574"/>
+  <rect x="10" y="8" width="1" height="2" fill="#c4a574"/>
+  <rect x="21" y="8" width="1" height="2" fill="#c4a574"/>
+  <!-- outline bumps -->
+  <rect x="12" y="4" width="1" height="2" fill="#1a1020"/>
+  <rect x="19" y="4" width="1" height="2" fill="#1a1020"/>
+  <rect x="10" y="6" width="1" height="2" fill="#1a1020"/>
+  <rect x="21" y="6" width="1" height="2" fill="#1a1020"/>
+  <rect x="8" y="8" width="1" height="2" fill="#1a1020"/>
+  <rect x="23" y="8" width="1" height="2" fill="#1a1020"/>
+  <rect x="7" y="10" width="1" height="2" fill="#1a1020"/>
+  <rect x="24" y="10" width="1" height="2" fill="#1a1020"/>
+  <!-- funny crack -->
+  <rect x="19" y="5" width="1" height="1" fill="#1a1020"/>
+  <rect x="20" y="6" width="1" height="2" fill="#1a1020"/>
+  <rect x="21" y="8" width="1" height="1" fill="#1a1020"/>
+  <!-- wink side: raised brow + closed eye -->
+  <rect x="8" y="11" width="5" height="1" fill="#1a1020"/>
+  <rect x="7" y="12" width="1" height="1" fill="#1a1020"/>
+  <rect x="9" y="13" width="5" height="1" fill="#1a1020"/>
+  <rect x="10" y="14" width="3" height="1" fill="#1a1020"/>
+  <!-- open eye: big goofy -->
+  <rect x="17" y="11" width="6" height="1" fill="#1a1020"/>
+  <rect x="16" y="12" width="1" height="5" fill="#1a1020"/>
+  <rect x="23" y="12" width="1" height="5" fill="#1a1020"/>
+  <rect x="17" y="17" width="6" height="1" fill="#1a1020"/>
+  <rect x="17" y="13" width="6" height="4" fill="#1a1020"/>
+  <rect x="18" y="14" width="3" height="2" fill="#c9d6e8"/>
+  <rect x="20" y="15" width="2" height="2" fill="#1a1020"/>
+  <rect x="21" y="14" width="1" height="1" fill="#f4e8c8"/>
+  <!-- nose -->
+  <rect x="14" y="15" width="4" height="1" fill="#c4a574"/>
+  <rect x="13" y="16" width="2" height="2" fill="#1a1020"/>
+  <rect x="17" y="16" width="2" height="2" fill="#1a1020"/>
+  <rect x="15" y="17" width="2" height="1" fill="#1a1020"/>
+  <!-- huge grin -->
+  <rect x="10" y="18" width="12" height="1" fill="#1a1020"/>
+  <rect x="9" y="19" width="14" height="5" fill="#1a1020"/>
+  <rect x="10" y="20" width="3" height="3" fill="#f4e8c8"/>
+  <rect x="14" y="20" width="3" height="3" fill="#f4e8c8"/>
+  <rect x="18" y="20" width="3" height="3" fill="#f4e8c8"/>
+  <rect x="13" y="21" width="1" height="1" fill="#1a1020"/>
+  <rect x="17" y="21" width="1" height="1" fill="#1a1020"/>
+  <rect x="21" y="21" width="1" height="1" fill="#1a1020"/>
+  <!-- gold tooth -->
+  <rect x="18" y="20" width="2" height="2" fill="#d4a84b"/>
+  <rect x="19" y="21" width="1" height="1" fill="#8b5a2b"/>
+  <!-- silly tongue -->
+  <rect x="13" y="23" width="6" height="2" fill="#a63d3d"/>
+  <rect x="14" y="25" width="4" height="1" fill="#a63d3d"/>
+  <rect x="15" y="25" width="2" height="1" fill="#d4a84b"/>
+  <!-- jaw -->
+  <rect x="10" y="23" width="12" height="2" fill="#f4e8c8"/>
+  <rect x="11" y="25" width="10" height="1" fill="#e8d5a3"/>
+  <rect x="12" y="26" width="8" height="2" fill="#f4e8c8"/>
+  <rect x="11" y="28" width="2" height="2" fill="#f4e8c8"/>
+  <rect x="19" y="28" width="2" height="2" fill="#f4e8c8"/>
+  <rect x="10" y="28" width="1" height="2" fill="#c4a574"/>
+  <rect x="21" y="28" width="1" height="2" fill="#c4a574"/>
+  <rect x="13" y="28" width="6" height="2" fill="#e8d5a3"/>
+  <!-- tiny crossbones hint (corners, silly small) -->
+  <rect x="2" y="26" width="4" height="1" fill="#9eb0c8"/>
+  <rect x="3" y="25" width="2" height="3" fill="#9eb0c8"/>
+  <rect x="26" y="26" width="4" height="1" fill="#9eb0c8"/>
+  <rect x="27" y="25" width="2" height="3" fill="#9eb0c8"/>
+</svg>

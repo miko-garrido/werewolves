@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/pixel/skin.css" />
+    <style>
+      body {
+        font-family: var(--px-font);
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--px-text);
+        padding: calc(var(--px) * 4);
+        box-sizing: border-box;
+        image-rendering: pixelated;
+      }
+
+      .card {
+        width: min(92vw, 440px);
+        padding: calc(var(--px) * 6) calc(var(--px) * 5) calc(var(--px) * 5);
+      }
+
+      .join-qr-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(var(--px) * 2);
+        margin-bottom: calc(var(--px) * 3);
+      }
+
+      .join-qr-sun {
+        width: 48px;
+        height: 48px;
+        image-rendering: pixelated;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: var(--px-accent);
+        line-height: 1.4;
+      }
+
+      .instruction {
+        margin: 0 0 calc(var(--px) * 4);
+        line-height: 1.5;
+        font-size: 12px;
+        color: var(--px-muted);
+      }
+
+      .qr-frame {
+        display: inline-block;
+        background: #ffffff;
+        padding: calc(var(--px) * 3);
+        border: calc(var(--px) * 2) solid var(--px-ink);
+        box-shadow:
+          calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-wood),
+          calc(var(--px) * 4) calc(var(--px) * 4) 0 0 var(--px-wood-light);
+      }
+
+      .qr-frame img {
+        display: block;
+        width: min(72vw, 280px);
+        height: auto;
+        image-rendering: pixelated;
+      }
+
+      .code {
+        margin: calc(var(--px) * 4) 0 calc(var(--px) * 2);
+        font-size: 12px;
+        color: var(--px-muted);
+      }
+
+      .code strong {
+        display: block;
+        margin-top: calc(var(--px) * 2);
+        font-size: 2rem;
+        letter-spacing: 0.12em;
+        color: var(--px-cream);
+      }
+
+      .url {
+        margin: calc(var(--px) * 2) 0 calc(var(--px) * 4);
+        word-break: break-all;
+        color: var(--px-moon);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .warning {
+        margin: 0 0 calc(var(--px) * 4);
+        padding: calc(var(--px) * 3);
+        border: calc(var(--px) * 2) solid var(--px-gold);
+        background: var(--px-ink);
+        color: var(--px-parchment);
+        line-height: 1.5;
+        text-align: left;
+        font-size: 12px;
+      }
+
+      a.back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--px-tap);
+        padding: calc(var(--px) * 2) calc(var(--px) * 5);
+        text-decoration: none;
+        margin-top: calc(var(--px) * 2);
+      }
+    </style>
+  </head>
+  <body class="px-scene-day">
+    <div class="card px-frame">
+      <div class="join-qr-header">
+        <img
+          class="join-qr-sun px-sprite"
+          src="/static/pixel/icons/sun.svg"
+          width="48"
+          height="48"
+          alt=""
+          aria-hidden="true"
+        />
+        <h1>{{ title }}</h1>
+      </div>
+      <p class="instruction">{{ instruction }}</p>
+      {% if not phones_can_reach %}
+      <p class="warning">{{ unreachable }}</p>
+      {% endif %}
+      <div class="qr-frame">
+        <img src="{{ url_for('join_qr_svg') }}" alt="{{ title }}" />
+      </div>
+      <p class="code">
+        {{ code_label }}
+        <strong>{{ game_code }}</strong>
+      </p>
+      <p class="url">{{ join_url }}</p>
+      <a class="back px-btn" href="{{ url_for('lobby') }}">{{ back_label }}</a>
+    </div>
+  </body>
+</html>

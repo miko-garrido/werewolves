@@ -2,15 +2,20 @@
 app.py
 Version: 5.2.6.2
 """
+import io
+import ipaddress
 import json
 import logging
 import html
 import os
 from os.path import join, dirname, exists
+import socket
+import subprocess
 import time
 import traceback # for debugging
 import uuid
 from collections import Counter
+from urllib.parse import quote
 from dotenv import find_dotenv, load_dotenv
 from flask import (
     Flask,
@@ -22,6 +27,7 @@ from flask import (
     session,
     url_for,
 )
+import segno
 from flask_socketio import SocketIO, emit, join_room
 
 from config import GAME_DEFAULTS
@@ -175,6 +181,110 @@ def get_player_by_sid(sid):
         if player_wrapper.sid == sid:
             return player_id, player_wrapper
     return None, None
+
+
+_CLAT_NETWORK = ipaddress.ip_network("192.0.0.0/24")
+_CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
+
+
+def _candidate_ipv4s():
+    """IPv4 addresses this machine might be reached on."""
+    found = []
+
+    def add(ip):
+        if ip and ip not in found:
+            found.append(ip)
+
+    try:
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        probe.connect(("192.0.2.1", 9))
+        add(probe.getsockname()[0])
+        probe.close()
+    except OSError:
+        pass
+
+    try:
+        for res in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            add(res[4][0])
+    except OSError:
+        pass
+
+    if os.name != "nt":
+        for iface in ("en0", "en1", "bridge100"):
+            try:
+                out = subprocess.check_output(
+                    ["ipconfig", "getifaddr", iface],
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                ).strip()
+            except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+                continue
+            add(out)
+    return found
+
+
+def _address_score(ip):
+    """Higher means a better address to put on a phone-scannable join link."""
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return -1
+    if (
+        addr.is_loopback
+        or addr.is_link_local
+        or addr.is_unspecified
+        or addr.is_multicast
+    ):
+        return 0
+    if addr in _CLAT_NETWORK:
+        return 1
+    if addr.is_private or addr in _CGNAT_NETWORK:
+        return 3
+    return 2
+
+
+def build_join_url():
+    """
+    URL phones should open. Prefers a normal LAN address over localhost
+    and over the synthetic address macOS uses on IPv6-only Wi-Fi.
+    """
+    host_header = request.host.split(":")[0]
+    port = request.host.rsplit(":", 1)[-1] if ":" in request.host else "5000"
+    if not port.isdigit():
+        port = "5000"
+
+    candidates = []
+    if host_header and host_header.lower() != "localhost":
+        candidates.append(host_header)
+    candidates.extend(_candidate_ipv4s())
+
+    best = "127.0.0.1"
+    best_score = 0
+    for ip in candidates:
+        score = _address_score(ip)
+        if score > best_score:
+            best = ip
+            best_score = score
+
+    code = quote(game["game_code"], safe="")
+    url = f"http://{best}:{port}/?code={code}"
+    return url, best_score >= 2
+
+
+def _clean_game_code(raw):
+    return "".join(ch for ch in (raw or "") if ch.isalnum())[:20].upper()
+
+
+def render_index(error=None, prefill_code=""):
+    return render_template("index.html", error=error, prefill_code=prefill_code)
+
+
+def admin_player():
+    player_id = session.get("player_id")
+    player = game["players"].get(player_id) if player_id else None
+    if not player or not player.is_admin:
+        return None
+    return player
 
 
 def log_and_emit(message):
@@ -480,7 +590,10 @@ def index():
         current_time = time.time()
         last_attempt_time = join_attempts.get(client_ip, 0)
         if current_time - last_attempt_time < 2.0:
-            return render_template("index.html", error="Too many attempts. Please wait.")
+            return render_index(
+                error="Too many attempts. Please wait.",
+                prefill_code=_clean_game_code(request.form.get("game_code", "")),
+            )
         # Update the timestamp for this IP
         join_attempts[client_ip] = current_time
 
@@ -489,32 +602,32 @@ def index():
         code = request.form.get("game_code", "").strip().upper()
 
         if not name:
-            return render_template("index.html", error=t_server("ui.login.error_name_required", lang))
+            return render_index(error=t_server("ui.login.error_name_required", lang), prefill_code=code)
         if len(name) > 20:
-            return render_template("index.html", error=t_server("ui.login.error_name_length", lang))
+            return render_index(error=t_server("ui.login.error_name_length", lang), prefill_code=code)
         if not code:
-            return render_template("index.html", error=t_server("ui.login.error_code_required", lang))
+            return render_index(error=t_server("ui.login.error_code_required", lang), prefill_code=code)
         if not code.isalnum():
-            return render_template("index.html", error=t_server("ui.login.error_code_alnum", lang))
+            return render_index(error=t_server("ui.login.error_code_alnum", lang), prefill_code=_clean_game_code(code))
         if len(code) > 20:
-            return render_template("index.html", error=t_server("ui.login.error_code_length", lang))
+            return render_index(error=t_server("ui.login.error_code_length", lang), prefill_code=_clean_game_code(code))
         if code != game["game_code"] and code != game["game_admin_code"]:
-            return render_template("index.html", error=t_server("ui.login.error_code_invalid", lang))
+            return render_index(error=t_server("ui.login.error_code_invalid", lang), prefill_code=code)
         if len(game["players"]) >= 32:
-             return render_template("index.html", error=t_server("ui.login.error_lobby_full", lang))
+             return render_index(error=t_server("ui.login.error_lobby_full", lang), prefill_code=code)
         if game["game_state"] != PHASE_LOBBY:
-             return render_template("index.html", error=t_server("ui.login.error_too_late", lang))
+             return render_index(error=t_server("ui.login.error_too_late", lang), prefill_code=code)
 
         for p in game["players"].values():
             if p.name.lower() == name.lower():
-                return render_template("index.html", error=t_server("ui.login.error_name_taken", lang))
+                return render_index(error=t_server("ui.login.error_name_taken", lang), prefill_code=code)
 
         session["language"] = lang
         session["player_id"], session["name"] = str(uuid.uuid4()), name
         if code == game["game_admin_code"]:
             session["admin_code"] = True
         return redirect(url_for("lobby"))
-    return render_template("index.html")
+    return render_index(prefill_code=_clean_game_code(request.args.get("code", "")))
 
 
 @app.route("/lobby")
@@ -534,6 +647,43 @@ def lobby():
     return render_template(
         "lobby.html", player_id=player_id, game_code=game["game_code"]
     )
+
+
+@app.route("/join-qr")
+def join_qr_page():
+    if not admin_player():
+        return redirect(url_for("lobby") if session.get("player_id") else url_for("index"))
+    if game["game_state"] != PHASE_LOBBY:
+        return redirect(url_for("game_page"))
+
+    join_url, phones_can_reach = build_join_url()
+    lang = session.get("language", "en")
+    return render_template(
+        "join_qr.html",
+        join_url=join_url,
+        game_code=game["game_code"],
+        phones_can_reach=phones_can_reach,
+        title=t_server("ui.lobby.join_qr_title", lang),
+        instruction=t_server("ui.lobby.join_qr_instruction", lang),
+        code_label=t_server("ui.lobby.join_qr_code", lang),
+        back_label=t_server("ui.lobby.join_qr_back", lang),
+        unreachable=t_server("ui.lobby.join_qr_unreachable", lang),
+    )
+
+
+@app.route("/join-qr.svg")
+def join_qr_svg():
+    if not admin_player():
+        return redirect(url_for("index"))
+    join_url, _phones_can_reach = build_join_url()
+    buffer = io.BytesIO()
+    segno.make(join_url, error="m").save(
+        buffer, kind="svg", scale=8, border=2, dark="#111111", light="#ffffff"
+    )
+    return buffer.getvalue(), 200, {
+        "Content-Type": "image/svg+xml",
+        "Cache-Control": "no-store",
+    }
 
 
 @app.route("/game")

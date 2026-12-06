@@ -6,137 +6,132 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Werewolves - Join Game</title>
+    <link rel="stylesheet" href="/static/pixel/tokens.css" />
+    <link rel="stylesheet" href="/static/pixel/type.css" />
+    <link rel="stylesheet" href="/static/pixel/skin.css" />
     <style>
         body {
-            font-family:
-                -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-                Arial, sans-serif;
+            font-family: var(--px-font);
             text-align: center;
             margin: 0;
-            padding-top: 50px;
-            background-color: black;
-            color: gainsboro;
+            padding: 50px 16px 24px;
+            color: var(--px-text);
             min-height: 100vh;
+            image-rendering: pixelated;
         }
 
         .container {
-            width: 90%;
+            width: min(100%, 400px);
             max-width: 400px;
             margin: auto;
-            padding: 20px;
-            border: 1px solid #444;
-            border-radius: 12px;
-            background-color: #111;
-        }
-
-        .error {
-            color: crimson;
-            margin-top: 10px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            border-radius: 5px;
-            border: 1px solid #444;
-            background-color: #222;
-            color: gainsboro;
-            font-size: 1em;
+            padding: calc(var(--px) * 5);
             box-sizing: border-box;
         }
-
-        button {
-            background-color: black;
-            color: white;
-            border: 1px solid #444;
-            text-align: center;
-            transition:
-                transform 0.2s,
-                background-color 0.2s;
-            padding: 12px 24px;
-            margin-top: 20px;
-            border-radius: 8px;
-            font-size: 1em;
-            cursor: pointer;
+        @media (max-width: 480px) {
+            body { padding: 24px 8px 16px; }
+            .container { width: calc(100% - 0px); max-width: 100%; margin: 0; padding: 16px; border-left: none; border-right: none; box-shadow: none; }
+            .join-actions { flex-wrap: wrap; }
+            .join-actions .px-btn, .join-actions .px-input { width: 100%; }
         }
 
-        button:hover {
-            color: white;
-            /* White text pops better against the glow */
-            background-color: #003;
-            border: 1px solid dodgerblue;
-            /* The Cool Purple Glow */
-            box-shadow:
-                0 0 10px dodgerblue,
-                0 0 20px skyblue,
-                0 0 40px skyblue;
+        .join-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: calc(var(--px) * 2);
+            margin-bottom: calc(var(--px) * 3);
+        }
+
+        .join-moon {
+            width: 48px;
+            height: 48px;
+            image-rendering: pixelated;
         }
 
         h2 {
-            color: #faf;
-            margin: 10px;
-            font-size: 1.5rem;
+            color: var(--px-accent);
+            margin: 0;
+            font-size: 1.25rem;
             font-weight: bold;
-            /* Initial state */
-            text-shadow:
-                0 0 5px darkviolet,
-                0 0 10px darkviolet,
-                0 0 20px darkviolet,
-                0 0 40px darkviolet;
-            animation: neon-pulse 3s infinite alternate;
+            line-height: 1.4;
         }
 
-        @keyframes neon-pulse {
-            0% {
-                text-shadow:
-                    0 0 5px darkviolet,
-                    0 0 10px darkviolet,
-                    0 0 20px darkviolet,
-                    0 0 40px darkviolet;
-            }
-
-            100% {
-                text-shadow:
-                    0 0 2px darkviolet,
-                    0 0 5px darkviolet,
-                    0 0 10px darkviolet,
-                    0 0 20px darkviolet;
-                opacity: 0.6;
-                /* Slight dimming for effect */
-            }
+        .join-tagline {
+            margin: 0;
+            font-size: 12px;
+            color: var(--px-muted);
+            max-width: 280px;
+            line-height: 1.5;
         }
 
+        .error {
+            color: var(--px-danger);
+            margin-top: calc(var(--px) * 3);
+            font-size: 12px;
+            padding: calc(var(--px) * 2);
+            border: var(--px) solid var(--px-danger);
+            background: var(--px-ink);
+        }
+
+        .join-actions {
+            display: flex;
+            gap: calc(var(--px) * 2);
+            margin-top: calc(var(--px) * 5);
+            align-items: stretch;
+        }
+
+        .join-actions .px-btn {
+            margin-top: 0;
+            flex-grow: 1;
+            width: auto;
+            min-height: var(--px-tap);
+        }
+
+        #language-select {
+            width: 28%;
+            min-height: var(--px-tap);
+            padding: calc(var(--px) * 2);
+            box-sizing: border-box;
+            cursor: pointer;
+            text-align: center;
+            font-family: var(--px-font);
+            font-size: 12px;
+        }
+
+        .source-footer {
+            margin-top: calc(var(--px) * 6);
+            color: var(--px-muted);
+            font-size: 12px;
+        }
+
+        .source-footer a {
+            color: var(--px-moon);
+        }
+
+        .source-footer a:hover {
+            color: var(--px-accent);
+        }
     </style>
 </head>
 
-<body>
-    <div class="container">
-        <h2 data-i18n="title">Join Werewolves Game</h2>
+<body class="px-scene-night">
+    <div class="container px-frame">
+        <div class="join-header">
+            <img class="join-moon" src="/static/pixel/icons/moon.svg" width="48" height="48" alt="" aria-hidden="true" />
+            <h2 data-i18n="title">Join Werewolves Game</h2>
+            <p class="join-tagline">The tavern door creaks. Whisper your name before the moon rats you out.</p>
+        </div>
         <form method="POST">
-            <input type="text" name="name" placeholder="Enter Your Name" data-i18n-placeholder="enter_name" required />
-            <input type="text" name="game_code" placeholder="Enter Game Code, default 'W'"
-                data-i18n-placeholder="enter_code" required />
-            <div style="
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-            align-items: center;
-          ">
-                <button type="submit" style="margin-top: 0; flex-grow: 1; width: auto" data-i18n="join_btn">
+            <input class="px-input" type="text" name="name" placeholder="Enter Your Name" data-i18n-placeholder="enter_name"
+                autofocus required />
+            <input class="px-input" type="text" name="game_code" placeholder="Game Code (default W)"
+                data-i18n-placeholder="enter_code" value="{{ prefill_code or '' }}" required />
+            <div class="join-actions">
+                <button class="px-btn" type="submit" data-i18n="join_btn">
                     Join Lobby
                 </button>
 
-                <select name="language" id="language-select" onchange="changeLanguage(this.value)" style="
-              padding: 12px;
-              width: 25%;
-              border-radius: 8px;
-              background: #222;
-              color: gainsboro;
-              border: 1px solid #444;
-              cursor: pointer;
-              text-align: center;
-            ">
+                <select class="px-input" name="language" id="language-select" onchange="changeLanguage(this.value)">
                     <option value="en">English</option>
                     <option value="es">Español</option>
                     <option value="de">Deutsch</option>
@@ -156,37 +151,37 @@
             en: {
                 title: "Join Werewolves Game",
                 enter_name: "Enter Your Name",
-                enter_code: "Enter Game Code, default 'W'",
+                enter_code: "Game Code (default W)",
                 join_btn: "Join Lobby",
             },
             es: {
                 title: "Juguemos Hombres Lobos",
                 enter_name: "Ingresa Tu Nombre",
-                enter_code: "Código del Juego, default 'W'",
+                enter_code: "Código (default W)",
                 join_btn: "Unirse",
             },
             de: {
                 title: "Werwolf beitreten",
                 enter_name: "Dein Name",
-                enter_code: "Spielcode eingeben, default 'W'",
+                enter_code: "Spielcode (default W)",
                 join_btn: "Beitreten",
             },
             zh: {
                 title: "加入狼人杀游戏",
                 enter_name: "输入你的名字",
-                enter_code: "输入游戏码, default 'W'",
+                enter_code: "游戏码 (默认 W)",
                 join_btn: "加入大厅",
             },
             pt: {
                 title: "Entrar no Jogo do Lobisomem",
                 enter_name: "Digite seu nome",
-                enter_code: "Digite o código do jogo, padrão 'W'",
+                enter_code: "Código (padrão W)",
                 join_btn: "Entrar no Lobby"
             },
             fr: {
                 title: "Rejoindre la partie de Loups-Garous",
                 enter_name: "Entrez votre nom",
-                enter_code: "Entrez le code de la partie, par défaut 'W'",
+                enter_code: "Code (défaut W)",
                 join_btn: "Rejoindre le salon"
             },
         };
@@ -207,7 +202,7 @@
             });
         }
     </script>
-    <div style="color: #faf; font-size: 12px">
+    <div class="source-footer">
         source code:
         <a href="https://github.com/davidchilin/werewolves_game">https://github.com/davidchilin/werewolves_game</a>
     </div>

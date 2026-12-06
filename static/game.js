@@ -22,9 +22,7 @@ async function loadTranslations() {
 
     if (myRole) {
       updateRoleTooltip(myRole);
-      const displayRole = myRole === "Random_Seer" ? "Seer" : myRole;
-      const roleName = t({ key: `roles.${displayRole}.name` }) || displayRole;
-      els.role.textContent = roleName + (isAdmin ? " 👑" : "");
+      setMyRoleDisplay(myRole, isAdmin);
     }
     if (currentPhase) updatePhaseDisplay(currentPhase);
     if (publicHistory && publicHistory.length > 0) {
@@ -200,6 +198,29 @@ const els = {
 };
 
 // --- Helper Functions ---
+function roleNameKeyFromRole(roleStr) {
+  if (!roleStr) return null;
+  let key = roleStr === "Random_Seer" || roleStr === "Random Seer" ? "Seer" : roleStr;
+  return key.replace(/ /g, "_");
+}
+
+function rolePortraitImg(nameKey) {
+  const key = roleNameKeyFromRole(nameKey);
+  if (!key) return "";
+  return `<img class="px-sprite" src="/static/pixel/roles/${key}.svg" alt="" width="32" height="32">`;
+}
+
+function setMyRoleDisplay(roleStr, adminCrown = false) {
+  if (!els.role) return;
+  const displayKey = roleNameKeyFromRole(roleStr);
+  const translationKey = displayKey || roleStr;
+  const roleName =
+    (translationKey && t({ key: `roles.${translationKey}.name` })) ||
+    (roleStr ? String(roleStr).replace(/_/g, " ") : "");
+  const sprite = displayKey ? rolePortraitImg(displayKey) : "";
+  els.role.innerHTML = `${sprite}${roleName}${adminCrown ? " 👑" : ""}`;
+}
+
 function logMessage(message, isPrivate = false) {
   let text = t(message);
 
@@ -307,10 +328,10 @@ function confirmAdvancePhase() {
   const btnCancel = t({ key: "ui.pnp.btn_cancel" });
 
   actions.innerHTML = `
-      <button class="big-btn" style="background-color: crimson;" onclick="doForcePhase()">
+      <button class="big-btn px-btn px-btn-danger" onclick="doForcePhase()">
           ${btnYes}
       </button>
-      <button class="big-btn cancel" style="background-color: royalblue" onclick="closeOverlay()">
+      <button class="big-btn cancel px-btn px-btn-no" onclick="closeOverlay()">
           ${btnCancel}
       </button>
   `;
@@ -385,7 +406,9 @@ function renderHub(allPlayers, phase) {
         label += ` (${doneText})`;
       }
 
-      return `<div class="${deadClass}" onclick="${clickAction}">${label}</div>`;
+      const pRoleKey = p.role || p.name_key;
+      const pSprite = pRoleKey ? rolePortraitImg(pRoleKey) : "";
+      return `<div class="${deadClass}" onclick="${clickAction}">${pSprite}${label}</div>`;
     })
     .join("");
 }
@@ -436,8 +459,8 @@ function startConfirmFlow(pid, name, targetLang) {
   const safeName = name.replace(/'/g, "\\'");
 
   actions.innerHTML = `
-      <button class="big-btn" onclick="confirmLevel2('${pid}', '${safeName}')">${btnYes}</button>
-      <button class="big-btn cancel" onclick="closeOverlay()">${btnNo}</button>
+      <button class="big-btn px-btn px-btn-yes" onclick="confirmLevel2('${pid}', '${safeName}')">${btnYes}</button>
+      <button class="big-btn cancel px-btn px-btn-no" onclick="closeOverlay()">${btnNo}</button>
   `;
 }
 
@@ -460,8 +483,8 @@ function confirmLevel2(pid, name) {
   let btnCancel = t({ key: "ui.pnp.btn_cancel" });
 
   actions.innerHTML = `
-      <button class="big-btn" onclick="socket.emit('pnp_request_state', { player_id: '${pid}' })">${btnReady}</button>
-      <button class="big-btn cancel" onclick="closeOverlay()">${btnCancel}</button>
+      <button class="big-btn px-btn px-btn-yes" onclick="socket.emit('pnp_request_state', { player_id: '${pid}' })">${btnReady}</button>
+      <button class="big-btn cancel px-btn px-btn-no" onclick="closeOverlay()">${btnCancel}</button>
   `;
 }
 
@@ -516,11 +539,7 @@ socket.on("pnp_state_sync", (data) => {
 
   // 5. Update UI Components
   // Role Display
-  const displayRole = myRole === "Random_Seer" ? "Seer" : myRole;
-
-  const roleName =
-    t({ key: `roles.${displayRole}.name` }) || displayRole.replace(/_/g, " ");
-  els.role.textContent = roleName + (isAdmin ? " 👑" : "");
+  setMyRoleDisplay(myRole, isAdmin);
   if (typeof updateRoleTooltip === "function") updateRoleTooltip(myRole);
 
   // Action Area (Night UI)
@@ -1081,8 +1100,9 @@ function showGameOverScreen(data, rematchInfo = {}) {
     if (!p.is_alive) badges += " 💀";
 
     // [CHANGED] Translate Role Name
-    const roleKey = p.role.replace(/ /g, "_");
+    const roleKey = roleNameKeyFromRole(p.role) || p.role.replace(/ /g, "_");
     const roleName = t({ key: `roles.${roleKey}.name` }) || p.role;
+    const roleSprite = roleKey ? rolePortraitImg(roleKey) : "";
 
     // [CHANGED] Use a sentence template for "Bob was a Villager"
     // Fallback included if key is missing
@@ -1096,7 +1116,7 @@ function showGameOverScreen(data, rematchInfo = {}) {
       lineText = `<strong>${p.name}</strong>${badges} was a ${roleName}`;
     }
 
-    list.innerHTML += `<li>${lineText}</li>`;
+    list.innerHTML += `<li>${roleSprite}${lineText}</li>`;
   });
 
   const mainLog = document.getElementById("log-panel");
@@ -1234,11 +1254,8 @@ socket.on("game_state_sync", (data) => {
       els.pnpReturnBtn.classList.add("pnp-hidden");
     }
 
-    const displayRole = myRole === "Random_Seer" ? "Seer" : myRole;
-
-    const roleName = t({ key: `roles.${displayRole}.name` }) || displayRole;
-    els.role.textContent = roleName + (isAdmin ? " 👑" : "");
-    if (typeof updateRoleTooltip === "function") updateRoleTooltip(displayRole);
+    setMyRoleDisplay(myRole, isAdmin);
+    if (typeof updateRoleTooltip === "function") updateRoleTooltip(myRole);
 
     updatePhaseDisplay(data.phase);
     renderActionUI(data.phase, data.duration);
@@ -1491,7 +1508,12 @@ function updatePlayerListView(accusationCounts = {}) {
     let youTag = isMe ? ` ${t({ key: "ui.lobby.you_suffix" }) || "(You)"}` : "";
     let nameDisplay = `${p.name}${youTag}`;
 
-    let html = `<span>${nameDisplay}</span>`;
+    const playerRoleKey =
+      p.role ||
+      p.name_key ||
+      ((p.id === socket.id || isMe) && myRole ? myRole : null);
+    const roleSprite = playerRoleKey ? rolePortraitImg(playerRoleKey) : "";
+    let html = `${roleSprite}<span>${nameDisplay}</span>`;
 
     if (accusationCounts[p.id]) {
       html += `<span class="accusation-count">${accusationCounts[p.id]}</span>`;
@@ -1502,7 +1524,8 @@ function updatePlayerListView(accusationCounts = {}) {
     if (!livingIds.includes(p.id)) {
       li.classList.add("dead");
       li.style.opacity = "0.5"; // Fade out dead players
-      li.firstChild.innerHTML = `💀 <s>${nameDisplay}</s>`;
+      const nameSpan = li.querySelector("span");
+      if (nameSpan) nameSpan.innerHTML = `💀 <s>${nameDisplay}</s>`;
     }
     if (isMe) {
       li.style.fontWeight = "bold";

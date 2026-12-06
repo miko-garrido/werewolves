@@ -208,6 +208,13 @@ async function loadRoles() {
       });
 
       // 4. Build Tile Content
+      const sprite = document.createElement("img");
+      sprite.className = "px-sprite";
+      sprite.width = 32;
+      sprite.height = 32;
+      sprite.alt = "";
+      sprite.src = `/static/pixel/roles/${role.name_key}.svg`;
+
       const title = document.createElement("h3");
       title.innerText = roleName;
 
@@ -236,6 +243,7 @@ async function loadRoles() {
 
       // 5. Assemble
       tile.appendChild(checkbox);
+      tile.appendChild(sprite);
       tile.appendChild(title);
       tile.appendChild(shortDesc);
       tile.appendChild(tooltip);
@@ -368,12 +376,31 @@ socket.on("update_player_list", (data) => {
   }
   data.players.forEach((player) => {
     const li = document.createElement("li");
-    li.textContent = player.name;
+    let roleKey = null;
+    if (typeof player.role === "string" && player.role) {
+      roleKey = player.role;
+    } else if (player.role && player.role.name_key) {
+      roleKey = player.role.name_key;
+    } else if (player.name_key) {
+      roleKey = player.name_key;
+    }
+    if (roleKey) {
+      const sprite = document.createElement("img");
+      sprite.className = "px-sprite";
+      sprite.width = 32;
+      sprite.height = 32;
+      sprite.alt = "";
+      sprite.src = `/static/pixel/roles/${String(roleKey).replace(/ /g, "_")}.svg`;
+      li.appendChild(sprite);
+    }
+
+    let rowLabel = player.name;
     if (player.id === currentPlayerId) {
       li.classList.add("you");
-      li.textContent += " " + t("ui.lobby.you_suffix", "(You)");
+      rowLabel += " " + t("ui.lobby.you_suffix", "(You)");
     }
-    if (player.is_admin) li.textContent += " 👑";
+    if (player.is_admin) rowLabel += " 👑";
+    li.appendChild(document.createTextNode(rowLabel));
 
     if (isPlayerAdmin && player.id !== currentPlayerId) {
       const adminBtn = document.createElement("span");

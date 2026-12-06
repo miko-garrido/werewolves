@@ -773,3 +773,51 @@ button.px-btn-danger {
     gap: 8px;
   }
 }
+
+
+/* mobile pixel font scale */
+@media (max-width: 768px) {
+  body {
+    font-size: 11px;
+  }
+  .lobby-container h2 {
+    font-size: 14px;
+    line-height: 1.3;
+    white-space: normal;
+  }
+  .lobby-container h3,
+  .lobby-container h4 {
+    font-size: 12px;
+    white-space: normal;
+  }
+  #role-summary-container {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  #player-list li {
+    font-size: 11px;
+  }
+}
+
+
+/* min-width shrink fix */
+.lobby-container,
+.lobby-container *,
+#player-list,
+#player-list li,
+#role-summary-container,
+.chat-container,
+.admin-controls,
+.settings-group {
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .lobby-container {
+    display: block;
+  }
+  .lobby-container > * {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}

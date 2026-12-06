@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#1b2838"/>
+  <!-- left wave arm -->
+  <rect x="4" y="11" width="2" height="2" fill="#9eb0c8"/>
+  <rect x="3" y="13" width="2" height="2" fill="#9eb0c8"/>
+  <rect x="5" y="12" width="3" height="3" fill="#9eb0c8"/>
+  <rect x="2" y="15" width="2" height="1" fill="#c9d6e8"/>
+  <!-- right wave arm -->
+  <rect x="26" y="12" width="3" height="3" fill="#9eb0c8"/>
+  <rect x="28" y="14" width="2" height="2" fill="#9eb0c8"/>
+  <rect x="30" y="13" width="1" height="2" fill="#9eb0c8"/>
+  <rect x="29" y="11" width="2" height="1" fill="#d4a84b"/>
+  <!-- dome -->
+  <rect x="13" y="5" width="6" height="1" fill="#c9d6e8"/>
+  <rect x="12" y="6" width="8" height="1" fill="#9eb0c8"/>
+  <rect x="11" y="7" width="10" height="1" fill="#9eb0c8"/>
+  <rect x="10" y="8" width="12" height="1" fill="#9eb0c8"/>
+  <rect x="9" y="9" width="14" height="1" fill="#9eb0c8"/>
+  <!-- body -->
+  <rect x="8" y="10" width="3" height="12" fill="#c9d6e8"/>
+  <rect x="8" y="10" width="16" height="12" fill="#9eb0c8"/>
+  <rect x="22" y="11" width="2" height="10" fill="#4a7ab5"/>
+  <!-- eyebrows (goofy) -->
+  <rect x="10" y="10" width="4" height="1" fill="#1a1020"/>
+  <rect x="18" y="11" width="4" height="1" fill="#1a1020"/>
+  <!-- left eye open -->
+  <rect x="10" y="12" width="4" height="3" fill="#f4e8c8"/>
+  <rect x="11" y="13" width="2" height="2" fill="#1a1020"/>
+  <rect x="11" y="13" width="1" height="1" fill="#f4e8c8"/>
+  <!-- right eye wink -->
+  <rect x="18" y="13" width="4" height="1" fill="#1a1020"/>
+  <rect x="19" y="14" width="2" height="1" fill="#6b3d8a"/>
+  <!-- blush -->
+  <rect x="9" y="15" width="2" height="1" fill="#a63d3d"/>
+  <rect x="21" y="15" width="2" height="1" fill="#a63d3d"/>
+  <!-- open mouth -->
+  <rect x="12" y="17" width="8" height="1" fill="#1a1020"/>
+  <rect x="11" y="18" width="10" height="3" fill="#1a1020"/>
+  <rect x="12" y="20" width="8" height="1" fill="#a63d3d"/>
+  <!-- little fang -->
+  <rect x="13" y="19" width="1" height="2" fill="#f4e8c8"/>
+  <rect x="18" y="19" width="1" height="2" fill="#f4e8c8"/>
+  <!-- wavy sheet tail -->
+  <rect x="8" y="22" width="16" height="1" fill="#9eb0c8"/>
+  <rect x="8" y="23" width="4" height="2" fill="#9eb0c8"/>
+  <rect x="12" y="23" width="4" height="3" fill="#9eb0c8"/>
+  <rect x="16" y="23" width="4" height="2" fill="#9eb0c8"/>
+  <rect x="20" y="23" width="4" height="3" fill="#9eb0c8"/>
+  <rect x="9" y="25" width="2" height="1" fill="#4a7ab5"/>
+  <rect x="13" y="26" width="2" height="1" fill="#4a7ab5"/>
+  <rect x="17" y="25" width="2" height="1" fill="#4a7ab5"/>
+  <rect x="21" y="26" width="2" height="1" fill="#4a7ab5"/>
+  <!-- nervous boo drip -->
+  <rect x="24" y="6" width="2" height="2" fill="#4a7ab5"/>
+  <rect x="25" y="8" width="1" height="1" fill="#4a7ab5"/>
+</svg>

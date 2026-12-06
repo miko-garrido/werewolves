@@ -989,8 +989,8 @@ function renderLynchVoteUI() {
     });
     els.action.innerHTML = `
                <h4>${prompt}</h4>
-               <button onclick="submitLynchVote('yes')" class="vote-btn-yes">${yesTxt}</button>
-               <button onclick="submitLynchVote('no')" class="vote-btn-no">${noTxt}</button>`;
+               <button onclick="submitLynchVote('yes')" class="vote-btn-yes px-btn px-btn-yes">${yesTxt}</button>
+               <button onclick="submitLynchVote('no')" class="vote-btn-no px-btn px-btn-no">${noTxt}</button>`;
   }
 }
 

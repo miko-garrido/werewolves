@@ -7,12 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Werewolves Lobby</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='lobby.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='pixel/skin.css') }}" />
     <script src="{{ url_for('static', filename='purify.min.js') }}"></script>
     <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
 </head>
 
-<body>
-    <div class="lobby-container">
+<body class="px-scene-day">
+    <div class="lobby-container px-frame">
         <h2 data-i18n="ui.lobby.title">Lobby - Waiting for Players</h2>
         <p id="game-code-area" style="display: none; margin-bottom: 5px">
             <span data-i18n="ui.lobby.game_code">Game Code:</span>
@@ -22,24 +23,24 @@
 
         <h3 style="margin: 0px">
             <span data-i18n="ui.lobby.players_header">Players:</span>
-            <button id="add-player-btn" data-i18n="ui.lobby.add_player_btn">
+            <button id="add-player-btn" class="px-btn" data-i18n="ui.lobby.add_player_btn">
                 Add Player
             </button>
         </h3>
         <ul id="player-list"></ul>
 
-        <div id="role-summary-container">
+        <div id="role-summary-container" class="px-frame">
             <strong data-i18n="ui.lobby.role_count_label">ROLE COUNT:</strong>
             <span id="role-summary-text" data-i18n="ui.lobby.waiting_text">Waiting for players...</span>
         </div>
 
-        <div class="chat-container">
+        <div class="chat-container px-frame">
             <h4 data-i18n="ui.lobby.chat_header">Lobby Chat</h4>
             <div id="chat-messages" class="chat-messages"></div>
             <form id="chat-form" action="#">
-                <input id="chat-input" type="text" placeholder="Type a message..." autocomplete="off"
+                <input id="chat-input" class="px-input" type="text" placeholder="Type a message..." autocomplete="off"
                     data-i18n-placeholder="ui.lobby.chat_placeholder" />
-                <button id="chat-send-btn" type="submit" data-i18n="ui.lobby.send_btn">
+                <button id="chat-send-btn" class="px-btn" type="submit" data-i18n="ui.lobby.send_btn">
                     Send
                 </button>
             </form>
@@ -49,7 +50,7 @@
             <hr />
             <h3 data-i18n="ui.lobby.admin_header">Admin Controls</h3>
             <div style="margin-bottom: 20px">
-                <button id="start-game-btn" disabled data-i18n="ui.lobby.start_game_btn">
+                <button id="start-game-btn" class="px-btn px-btn-yes" disabled data-i18n="ui.lobby.start_game_btn">
                     Start Game
                 </button>
                 <p id="min-players-warning">
@@ -60,7 +61,7 @@
 
             <div class="admin-controls">
                 <div class="settings-row">
-                    <div class="settings-group">
+                    <div class="settings-group px-frame">
                         <h4 data-i18n="ui.lobby.game_mode_header">Game Mode</h4>
 
                         <label>
@@ -100,7 +101,7 @@
                         </label>
                     </div>
 
-                    <div class="settings-group">
+                    <div class="settings-group px-frame">
                         <h4 data-i18n="ui.lobby.timers_header">
                             Timer Settings (+30sec)
                         </h4>
@@ -114,33 +115,33 @@
                         <div id="timer-options" class="timer-options">
                             <div class="timer-input-row">
                                 <label for="night-timer-input" data-i18n="ui.lobby.timer_night">Night (sec):</label>
-                                <input type="number" id="night-timer-input" value="90" min="30" style="width: 70px" />
+                                <input type="number" class="px-input" id="night-timer-input" value="90" min="30" style="width: 70px" />
                             </div>
                             <div class="timer-input-row">
                                 <label for="accusation-timer-input" data-i18n="ui.lobby.timer_accusation">Accusation
                                     (sec):</label>
-                                <input type="number" id="accusation-timer-input" value="90" min="30"
+                                <input type="number" class="px-input" id="accusation-timer-input" value="90" min="30"
                                     style="width: 70px" />
                             </div>
                             <div class="timer-input-row">
                                 <label for="lynch-vote-timer-input" data-i18n="ui.lobby.timer_lynch">Lynch Vote
                                     (sec):</label>
-                                <input type="number" id="lynch-vote-timer-input" value="60" min="30"
+                                <input type="number" class="px-input" id="lynch-vote-timer-input" value="60" min="30"
                                     style="width: 70px" />
                             </div>
                         </div>
 
-                        <button id="set-timers-btn" style="width: 50%; margin-top: 10px"
+                        <button id="set-timers-btn" class="px-btn" style="width: 50%; margin-top: 10px"
                             data-i18n="ui.lobby.set_timers_btn">
                             Set Timers
                         </button>
                     </div>
                 </div>
             </div>
-            <div class="admin-controls">
+            <div class="admin-controls px-frame">
                 <h4>
                     <span data-i18n="ui.lobby.roles_header">Roles</span>
-                    <button id="random-roles-btn" onclick="selectRandomRoles()" data-i18n="ui.lobby.random_roles_btn">
+                    <button id="random-roles-btn" class="px-btn" onclick="selectRandomRoles()" data-i18n="ui.lobby.random_roles_btn">
                         🎲 Select Random Roles
                     </button>
 
@@ -173,14 +174,14 @@
                 </div>
             </div>
 
-            <div class="admin-controls">
+            <div class="admin-controls px-frame">
                 <label for="new-game-code-input" data-i18n="ui.lobby.set_code_label">Set New Game Code:</label>
-                <input type="text" id="new-game-code-input" placeholder="New Code" style="margin: 8px"
+                <input type="text" class="px-input" id="new-game-code-input" placeholder="New Code" style="margin: 8px"
                     data-i18n-placeholder="ui.lobby.new_code_placeholder" />
-                <button id="set-code-btn" data-i18n="ui.lobby.set_code_btn">
+                <button id="set-code-btn" class="px-btn" data-i18n="ui.lobby.set_code_btn">
                     Set Code
                 </button>
-                <button id="toggle-chat-btn" style="margin-left: 10px" data-i18n="ui.lobby.toggle_chat_btn">
+                <button id="toggle-chat-btn" class="px-btn" style="margin-left: 10px" data-i18n="ui.lobby.toggle_chat_btn">
                     Toggle Admin Chat
                 </button>
             </div>

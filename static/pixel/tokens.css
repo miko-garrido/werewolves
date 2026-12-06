@@ -1,0 +1,36 @@
+/* Pixel fantasy skin — shared design tokens. Do not invent a second palette. */
+:root {
+  --px: 4px;
+
+  /* 16-color palette */
+  --px-ink: #1a1020;
+  --px-night: #0d1b2a;
+  --px-deep: #1b2838;
+  --px-wood: #5c3a21;
+  --px-wood-light: #8b5a2b;
+  --px-parchment: #e8d5a3;
+  --px-parchment-dark: #c4a574;
+  --px-cream: #f4e8c8;
+  --px-moss: #3d6b4f;
+  --px-leaf: #6b9e6b;
+  --px-sky: #4a7ab5;
+  --px-moon: #c9d6e8;
+  --px-blood: #a63d3d;
+  --px-gold: #d4a84b;
+  --px-violet: #6b3d8a;
+  --px-ghost: #9eb0c8;
+
+  /* Semantic aliases */
+  --px-bg: var(--px-night);
+  --px-panel: var(--px-deep);
+  --px-text: var(--px-cream);
+  --px-muted: var(--px-ghost);
+  --px-accent: var(--px-gold);
+  --px-danger: var(--px-blood);
+  --px-success: var(--px-leaf);
+  --px-border: var(--px-wood-light);
+
+  --px-font: "PixelFantasy", "Courier New", monospace;
+  --px-frame-border: calc(var(--px) * 2) solid var(--px-wood-light);
+  --px-tap: 44px;
+}

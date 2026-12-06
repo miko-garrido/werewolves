@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#1b2838"/>
+  <!-- jester hat bells -->
+  <rect x="3" y="1" width="2" height="2" fill="#d4a84b"/>
+  <rect x="15" y="0" width="2" height="2" fill="#d4a84b"/>
+  <rect x="27" y="1" width="2" height="2" fill="#d4a84b"/>
+  <rect x="3" y="3" width="1" height="1" fill="#1a1020"/>
+  <rect x="16" y="2" width="1" height="1" fill="#1a1020"/>
+  <rect x="28" y="3" width="1" height="1" fill="#1a1020"/>
+  <!-- left horn -->
+  <rect x="4" y="3" width="3" height="2" fill="#6b3d8a"/>
+  <rect x="5" y="5" width="4" height="2" fill="#d4a84b"/>
+  <rect x="6" y="7" width="4" height="2" fill="#6b3d8a"/>
+  <!-- center horn -->
+  <rect x="14" y="2" width="4" height="2" fill="#a63d3d"/>
+  <rect x="13" y="4" width="6" height="2" fill="#d4a84b"/>
+  <rect x="14" y="6" width="4" height="2" fill="#3d6b4f"/>
+  <!-- right horn -->
+  <rect x="25" y="3" width="3" height="2" fill="#d4a84b"/>
+  <rect x="23" y="5" width="4" height="2" fill="#6b3d8a"/>
+  <rect x="22" y="7" width="4" height="2" fill="#d4a84b"/>
+  <!-- hat brim -->
+  <rect x="7" y="8" width="18" height="2" fill="#d4a84b"/>
+  <rect x="8" y="10" width="16" height="1" fill="#8b5a2b"/>
+  <!-- forehead -->
+  <rect x="9" y="11" width="14" height="2" fill="#f4e8c8"/>
+  <!-- silly crossed eyes -->
+  <rect x="10" y="13" width="4" height="3" fill="#f4e8c8"/>
+  <rect x="18" y="13" width="4" height="3" fill="#f4e8c8"/>
+  <rect x="11" y="14" width="1" height="1" fill="#1a1020"/>
+  <rect x="13" y="14" width="1" height="1" fill="#1a1020"/>
+  <rect x="19" y="14" width="1" height="1" fill="#1a1020"/>
+  <rect x="21" y="14" width="1" height="1" fill="#1a1020"/>
+  <rect x="10" y="13" width="1" height="3" fill="#c4a574"/>
+  <rect x="21" y="13" width="1" height="3" fill="#c4a574"/>
+  <!-- clown nose -->
+  <rect x="14" y="15" width="4" height="3" fill="#a63d3d"/>
+  <rect x="15" y="16" width="2" height="1" fill="#d4a84b"/>
+  <!-- huge grin -->
+  <rect x="8" y="18" width="16" height="1" fill="#1a1020"/>
+  <rect x="7" y="19" width="18" height="4" fill="#1a1020"/>
+  <rect x="8" y="20" width="3" height="2" fill="#f4e8c8"/>
+  <rect x="12" y="20" width="3" height="2" fill="#f4e8c8"/>
+  <rect x="17" y="20" width="3" height="2" fill="#f4e8c8"/>
+  <rect x="21" y="20" width="3" height="2" fill="#f4e8c8"/>
+  <rect x="13" y="21" width="6" height="2" fill="#a63d3d"/>
+  <!-- cheeks blush -->
+  <rect x="8" y="17" width="2" height="2" fill="#c4a574"/>
+  <rect x="22" y="17" width="2" height="2" fill="#c4a574"/>
+  <!-- chin -->
+  <rect x="10" y="23" width="12" height="2" fill="#e8d5a3"/>
+  <rect x="11" y="25" width="10" height="1" fill="#f4e8c8"/>
+  <!-- ruff collar -->
+  <rect x="6" y="26" width="4" height="3" fill="#6b3d8a"/>
+  <rect x="10" y="27" width="4" height="3" fill="#d4a84b"/>
+  <rect x="14" y="26" width="4" height="3" fill="#3d6b4f"/>
+  <rect x="18" y="27" width="4" height="3" fill="#6b3d8a"/>
+  <rect x="22" y="26" width="4" height="3" fill="#d4a84b"/>
+  <rect x="5" y="29" width="2" height="2" fill="#d4a84b"/>
+  <rect x="25" y="29" width="2" height="2" fill="#d4a84b"/>
+  <!-- tunic -->
+  <rect x="4" y="29" width="24" height="3" fill="#6b3d8a"/>
+  <rect x="6" y="30" width="20" height="2" fill="#4a7ab5"/>
+  <rect x="14" y="30" width="4" height="2" fill="#d4a84b"/>
+</svg>

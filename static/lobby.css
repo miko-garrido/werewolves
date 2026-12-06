@@ -730,3 +730,46 @@ button.px-btn-danger {
     color: var(--px-ink) !important;
   }
 }
+
+
+/* lobby-container overflow clip */
+.lobby-container {
+  overflow-x: hidden;
+}
+.lobby-container h2,
+.lobby-container h3,
+.lobby-container h4,
+.lobby-container p {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+.chat-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+.chat-form input,
+.chat-form .px-input {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+}
+.chat-form button {
+  flex: 0 0 auto;
+}
+@media (max-width: 768px) {
+  .lobby-container * {
+    max-width: 100%;
+  }
+  .role-tile {
+    width: calc(50% - 8px) !important;
+    min-width: 0 !important;
+  }
+  #roles-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: black;
+        color: gainsboro;
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .card {
+        width: min(92vw, 440px);
+        padding: 28px 22px 22px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.8rem;
+        color: #faf;
+        text-shadow:
+          0 0 5px darkviolet,
+          0 0 16px darkviolet;
+      }
+
+      .instruction {
+        margin: 0 0 18px;
+        line-height: 1.4;
+      }
+
+      .qr-frame {
+        display: inline-block;
+        background: white;
+        padding: 12px;
+        border-radius: 12px;
+      }
+
+      .qr-frame img {
+        display: block;
+        width: min(72vw, 280px);
+        height: auto;
+      }
+
+      .code {
+        margin: 18px 0 6px;
+        font-size: 1.1rem;
+      }
+
+      .code strong {
+        display: block;
+        margin-top: 4px;
+        font-size: 2.4rem;
+        letter-spacing: 0.12em;
+        color: white;
+      }
+
+      .url {
+        margin: 8px 0 18px;
+        word-break: break-all;
+        color: #bbb;
+        font-size: 0.95rem;
+      }
+
+      .warning {
+        margin: 0 0 18px;
+        padding: 12px;
+        border: 1px solid #a65b00;
+        border-radius: 8px;
+        background: #2a1600;
+        color: #ffcc80;
+        line-height: 1.4;
+        text-align: left;
+      }
+
+      a.back {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 8px;
+        background: slateblue;
+        color: white;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>{{ title }}</h1>
+      <p class="instruction">{{ instruction }}</p>
+      {% if not phones_can_reach %}
+      <p class="warning">{{ unreachable }}</p>
+      {% endif %}
+      <div class="qr-frame">
+        <img src="{{ url_for('join_qr_svg') }}" alt="{{ title }}" />
+      </div>
+      <p class="code">
+        {{ code_label }}
+        <strong>{{ game_code }}</strong>
+      </p>
+      <p class="url">{{ join_url }}</p>
+      <a class="back" href="{{ url_for('lobby') }}">{{ back_label }}</a>
+    </div>
+  </body>
+</html>

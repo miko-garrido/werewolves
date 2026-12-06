@@ -114,9 +114,10 @@
     <div class="container">
         <h2 data-i18n="title">Join Werewolves Game</h2>
         <form method="POST">
-            <input type="text" name="name" placeholder="Enter Your Name" data-i18n-placeholder="enter_name" required />
+            <input type="text" name="name" placeholder="Enter Your Name" data-i18n-placeholder="enter_name"
+                autofocus required />
             <input type="text" name="game_code" placeholder="Enter Game Code, default 'W'"
-                data-i18n-placeholder="enter_code" required />
+                data-i18n-placeholder="enter_code" value="{{ prefill_code or '' }}" required />
             <div style="
             display: flex;
             gap: 10px;

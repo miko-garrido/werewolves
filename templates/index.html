@@ -21,10 +21,17 @@
         }
 
         .container {
-            width: 90%;
+            width: min(92vw, 400px);
             max-width: 400px;
             margin: auto;
             padding: calc(var(--px) * 5);
+            box-sizing: border-box;
+        }
+        @media (max-width: 480px) {
+            body { padding: 24px 8px 16px; }
+            .container { width: calc(100% - 0px); max-width: 100%; margin: 0; padding: 16px; border-left: none; border-right: none; box-shadow: none; }
+            .join-actions { flex-wrap: wrap; }
+            .join-actions .px-btn, .join-actions .px-input { width: 100%; }
         }
 
         .join-header {
@@ -117,7 +124,7 @@
         <form method="POST">
             <input class="px-input" type="text" name="name" placeholder="Enter Your Name" data-i18n-placeholder="enter_name"
                 autofocus required />
-            <input class="px-input" type="text" name="game_code" placeholder="Enter Game Code, default 'W'"
+            <input class="px-input" type="text" name="game_code" placeholder="Game Code (default W)"
                 data-i18n-placeholder="enter_code" value="{{ prefill_code or '' }}" required />
             <div class="join-actions">
                 <button class="px-btn" type="submit" data-i18n="join_btn">
@@ -144,37 +151,37 @@
             en: {
                 title: "Join Werewolves Game",
                 enter_name: "Enter Your Name",
-                enter_code: "Enter Game Code, default 'W'",
+                enter_code: "Game Code (default W)",
                 join_btn: "Join Lobby",
             },
             es: {
                 title: "Juguemos Hombres Lobos",
                 enter_name: "Ingresa Tu Nombre",
-                enter_code: "Código del Juego, default 'W'",
+                enter_code: "Código (default W)",
                 join_btn: "Unirse",
             },
             de: {
                 title: "Werwolf beitreten",
                 enter_name: "Dein Name",
-                enter_code: "Spielcode eingeben, default 'W'",
+                enter_code: "Spielcode (default W)",
                 join_btn: "Beitreten",
             },
             zh: {
                 title: "加入狼人杀游戏",
                 enter_name: "输入你的名字",
-                enter_code: "输入游戏码, default 'W'",
+                enter_code: "游戏码 (默认 W)",
                 join_btn: "加入大厅",
             },
             pt: {
                 title: "Entrar no Jogo do Lobisomem",
                 enter_name: "Digite seu nome",
-                enter_code: "Digite o código do jogo, padrão 'W'",
+                enter_code: "Código (padrão W)",
                 join_btn: "Entrar no Lobby"
             },
             fr: {
                 title: "Rejoindre la partie de Loups-Garous",
                 enter_name: "Entrez votre nom",
-                enter_code: "Entrez le code de la partie, par défaut 'W'",
+                enter_code: "Code (défaut W)",
                 join_btn: "Rejoindre le salon"
             },
         };

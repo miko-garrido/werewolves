@@ -33,8 +33,13 @@
   --px-tap: 44px;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: var(--px-font);
+  overflow-x: hidden;
   background-color: var(--bg-body);
   color: var(--text-main);
   min-height: 100vh;
@@ -110,10 +115,11 @@ body {
 
 /* --- 2. Layout & Containers --- */
 .lobby-container {
-  width: 90%;
+  width: min(90%, calc(100vw - 24px));
   max-width: 1025px;
-  margin: 20px auto;
-  padding: 20px;
+  box-sizing: border-box;
+  margin: 12px auto;
+  padding: 16px;
   background-color: var(--px-wood);
   border: calc(var(--px) * 2) solid var(--px-wood-light);
   border-radius: 0;
@@ -132,7 +138,7 @@ body {
 
 .settings-group {
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   background-color: var(--px-parchment);
   color: var(--px-ink);
   padding: 15px;
@@ -180,20 +186,21 @@ h4 {
 }
 
 .join-qr-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 12px;
-  padding: var(--px) calc(var(--px) * 3);
+  display: inline-block;
+  margin-left: 8px;
+  padding: 8px 12px;
   min-height: var(--px-tap);
-  border-radius: 0;
-  border: calc(var(--px) * 2) solid var(--px-wood-light);
-  background-color: var(--px-sky);
-  color: var(--px-cream);
-  text-decoration: none;
-  font-size: 14px;
+  line-height: 28px;
   font-family: var(--px-font);
-  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--px-cream);
+  background: var(--px-wood);
+  border: calc(var(--px) * 2) solid var(--px-wood-light);
+  border-radius: 0;
+  box-shadow:
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--px-ink),
+    inset var(--px) var(--px) 0 var(--px-gold);
 }
 
 .join-qr-link:hover {
@@ -558,6 +565,7 @@ button:disabled {
 
 #role-summary-container {
   background-color: var(--px-cream);
+  background-image: none;
   padding: 10px;
   margin: 10px 0;
   border: calc(var(--px) * 2) solid var(--px-parchment-dark);
@@ -567,13 +575,13 @@ button:disabled {
 }
 
 #role-summary-container strong {
-  color: var(--px-violet);
+  color: var(--px-wood);
 }
 
 /* Refined .settings-group (Uses variables now) */
 .settings-group {
   flex: 1;
-  min-width: 300px;
+  min-width: min(300px, 100%);
   background-color: var(--px-parchment);
   color: var(--px-ink);
   padding: 15px;
@@ -619,27 +627,106 @@ button.px-btn-danger {
 /* --- 9. Responsive --- */
 @media (max-width: 768px) {
   .lobby-container {
-    grid-template-columns: 1fr;
-    width: 95%;
-    margin: 10px auto;
+    width: calc(100vw - 16px);
+    max-width: 100%;
+    margin: 8px auto;
     padding: 12px;
+    box-shadow: none;
+  }
+
+  .settings-row {
+    flex-direction: column;
   }
 
   .settings-group {
     min-width: 0;
+    width: 100%;
   }
 
   .role-tile {
     width: 100%;
-    max-width: 280px;
+    max-width: 100%;
+  }
+  .role-tooltip,
+  .legend-tooltip {
+    width: min(260px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    left: 0;
+    right: auto;
   }
 
-  #chat-form {
-    flex-wrap: wrap;
-  }
 
-  #chat-form button {
-    flex: 1;
+  button,
+  .px-btn,
+  .join-qr-link {
     min-width: var(--px-tap);
+  }
+
+  #player-list li {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .source-footer {
+    width: 100%;
+    max-width: 100vw;
+    padding: 8px 12px;
+  }
+
+  .source-footer a {
+    display: inline;
+    white-space: normal;
+    word-break: break-all;
+  }
+}
+
+
+.source-footer {
+  max-width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  color: var(--px-muted);
+  font-size: 12px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.source-footer a {
+  color: var(--px-gold);
+}
+
+
+/* Force fit on narrow phones */
+@media (max-width: 768px) {
+  body.px-scene-day,
+  body.px-scene-night {
+    padding: 0;
+    margin: 0;
+  }
+  .lobby-container.px-frame,
+  .lobby-container {
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    border-left: none;
+    border-right: none;
+  }
+  #roles-grid,
+  .chat-container,
+  .admin-controls,
+  .settings-row,
+  #player-list,
+  #player-list li,
+  #role-summary-container,
+  .source-footer {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #role-summary-container,
+  #role-summary-container * {
+    color: var(--px-ink) !important;
+  }
+  #role-summary-text {
+    color: var(--px-ink) !important;
   }
 }

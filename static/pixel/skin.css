@@ -12,26 +12,57 @@
   flex-shrink: 0;
 }
 
-.px-scene-night {
+/* night-sky.svg viewBox 64, drawn at 2× (128px). Stars only, repeated. */
+body.px-scene-night {
   background-color: var(--px-night);
   background-image: url("./scenes/night-sky.svg");
-  background-size: 64px 64px;
   background-repeat: repeat;
+  background-attachment: fixed;
+  background-size: 128px 128px;
   image-rendering: pixelated;
 }
 
-.px-scene-day {
+body.px-scene-day {
   background-color: var(--px-sky);
-  background-image: url("./scenes/day-meadow.svg");
-  background-size: 64px 64px;
-  background-repeat: repeat;
+  background-image: none;
   image-rendering: pixelated;
+}
+
+.px-skyline {
+  height: 160px;
+  width: 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 384px 160px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+body.px-scene-night .px-skyline {
+  background-image: url("./scenes/night-plate.svg");
+}
+
+body.px-scene-day .px-skyline {
+  background-image: url("./scenes/day-plate.svg");
+}
+
+.container,
+.card,
+.lobby-container,
+.game-container,
+.source-footer,
+#pnp-overlay .confirm-box,
+#game-over-screen .game-over-box,
+#pnp-hub > * {
+  position: relative;
+  z-index: 1;
 }
 
 .px-frame {
   background-color: var(--px-deep);
   background-image: url("./scenes/wood.svg");
-  background-size: 64px 64px;
+  background-size: 128px 128px;
   background-repeat: repeat;
   border: var(--px-frame-border);
   border-radius: 0;
@@ -64,8 +95,12 @@
 }
 
 .px-btn:disabled {
-  opacity: 0.5;
+  opacity: 1;
   cursor: not-allowed;
+  background: var(--px-ink);
+  color: var(--px-cream);
+  border-color: var(--px-wood);
+  box-shadow: none;
 }
 
 .px-btn-danger {
@@ -115,8 +150,8 @@ html, body {
   box-sizing: border-box;
   color: var(--px-muted);
   font-size: 12px;
-  word-break: break-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 .source-footer a {
   color: var(--px-gold);

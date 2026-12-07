@@ -17,6 +17,7 @@
     <script src="{{ url_for('static', filename='socket.io.min.js') }}"></script>
   </head>
   <body class="px-scene-night">
+    <div class="px-skyline" aria-hidden="true"></div>
     <div id="pnp-hub">
       <h2 data-i18n="ui.game.night_phase_title">Night Phase 🌙</h2>
       <p data-i18n="ui.game.pnp_instruction">
@@ -132,7 +133,6 @@
               class="px-btn"
               type="submit"
               data-i18n="ui.lobby.send_btn"
-              style="border-radius: 5px"
             >
               Send
             </button>

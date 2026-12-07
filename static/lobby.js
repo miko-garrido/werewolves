@@ -806,7 +806,7 @@ function updateRoleSummary() {
 
   // Build Display List
   startGameBtn.disabled = numPlayers < 4;
-  summaryElement.style.color = "gainsboro";
+  summaryElement.style.color = "var(--px-cream)";
 
   let finalRoleCounts = {};
 

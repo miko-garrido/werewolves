@@ -52,6 +52,7 @@
   <rect x="48" y="48" width="16" height="1" fill="#c4a574"/>
   <rect x="24" y="56" width="16" height="1" fill="#c4a574"/>
   <rect x="56" y="56" width="8" height="1" fill="#c4a574"/>
+  <rect x="0" y="56" width="8" height="1" fill="#c4a574"/>
   <!-- vertical plank seams (staggered) -->
   <rect x="16" y="0" width="1" height="7" fill="#5c3a21"/>
   <rect x="32" y="0" width="1" height="7" fill="#5c3a21"/>
@@ -148,4 +149,8 @@
   <rect x="2" y="38" width="4" height="1" fill="#5c3a21"/>
   <rect x="39" y="52" width="3" height="1" fill="#c4a574"/>
   <rect x="40" y="51" width="1" height="1" fill="#c4a574"/>
+  <rect x="0" y="0" width="1" height="7" fill="#5c3a21"/>
+  <rect x="0" y="16" width="1" height="7" fill="#5c3a21"/>
+  <rect x="0" y="32" width="1" height="7" fill="#5c3a21"/>
+  <rect x="0" y="48" width="1" height="7" fill="#5c3a21"/>
 </svg>

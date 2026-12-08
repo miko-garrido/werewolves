@@ -158,17 +158,9 @@ textarea.px-input {
   vertical-align: middle;
 }
 
-.px-scene-night {
-  background-color: var(--px-night);
-  background-image: url("/static/pixel/scenes/night-sky.svg");
-  background-repeat: repeat;
-  background-attachment: fixed;
-  background-size: 128px 128px;
-  image-rendering: pixelated;
-}
-
+.px-scene-night,
 .px-scene-day {
-  background-color: var(--px-sky);
+  background-color: var(--px-moss);
   background-image: none;
   image-rendering: pixelated;
 }
@@ -237,7 +229,7 @@ textarea.px-input {
 #game-over-screen {
   display: none;
   position: fixed;
-  top: 160px;
+  top: 224px;
   left: 0;
   right: 0;
   bottom: 0;

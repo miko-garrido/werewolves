@@ -205,8 +205,8 @@ function roleNameKeyFromRole(roleStr) {
 }
 
 function rolePortraitImg(nameKey) {
-  const key = roleNameKeyFromRole(nameKey);
-  if (!key) return "";
+  if (!nameKey) return "";
+  const key = String(nameKey).replace(/ /g, "_");
   return `<img class="px-sprite" src="/static/pixel/roles/${key}.svg" alt="" width="32" height="32">`;
 }
 
@@ -217,7 +217,7 @@ function setMyRoleDisplay(roleStr, adminCrown = false) {
   const roleName =
     (translationKey && t({ key: `roles.${translationKey}.name` })) ||
     (roleStr ? String(roleStr).replace(/_/g, " ") : "");
-  const sprite = displayKey ? rolePortraitImg(displayKey) : "";
+  const sprite = roleStr ? rolePortraitImg(roleStr) : "";
   els.role.innerHTML = `${sprite}${roleName}${adminCrown ? " 👑" : ""}`;
 }
 
@@ -253,7 +253,8 @@ function updateAdminControls() {
       const pauseText =
         t({ key: "ui.game.pause_timers_btn" }) || "Pause Timers ⏸️";
       pauseBtn.textContent = timersDisabled ? resumeText : pauseText;
-      pauseBtn.style.backgroundColor = timersDisabled ? "orangered" : "";
+      pauseBtn.style.backgroundColor = timersDisabled ? "var(--px-gold)" : "";
+      pauseBtn.style.color = timersDisabled ? "var(--px-ink)" : "";
     }
   } else {
     els.adminControls.style.display = "none";
@@ -321,7 +322,7 @@ function confirmAdvancePhase() {
 
   // [CHANGED] Use Translation Keys
   title.innerText = t({ key: "ui.pnp.force_title" });
-  title.style.color = "orange";
+  title.style.color = "var(--px-gold)";
   msg.innerHTML = t({ key: "ui.pnp.force_msg" });
 
   const btnYes = t({ key: "ui.pnp.force_yes" });
@@ -363,22 +364,11 @@ function renderHub(allPlayers, phase) {
     // [CHANGED] Set text once. Do not append icons manually afterwards.
     titleEl.textContent = t({ key: phaseKey }) || phase;
 
-    // Set Colors/Glow
-    if (phase === "Night") {
-      titleEl.style.color = "lightskyblue";
-      titleEl.style.textShadow =
-        "0 0 5px #00bcd4, 0 0 10px #00bcd4, 0 0 20px #00bcd4, 0 0 40px #00bcd4";
-    } else if (phase === "Accusation") {
-      titleEl.style.color = "white";
-      titleEl.style.textShadow =
-        "0 0 5px #ffb74d, 0 0 10px #ff9800, 0 0 20px #ff9800, 0 0 40px #ff9800";
-    } else if (phase === "Lynch_Vote") {
-      titleEl.style.color = "white";
-      titleEl.style.textShadow =
-        "0 0 5px #ff5252, 0 0 10px #ff1744, 0 0 20px #d50000, 0 0 40px #b71c1c";
+    titleEl.style.textShadow = "none";
+    if (phase === PHASE_NIGHT) {
+      titleEl.style.color = "var(--px-moon)";
     } else {
-      titleEl.style.color = "darkviolet";
-      titleEl.style.textShadow = "none";
+      titleEl.style.color = "var(--px-gold)";
     }
   }
 
@@ -1026,16 +1016,24 @@ function updatePhaseDisplay(phase) {
   // Set Text
   els.phase.textContent = t({ key: phaseKey }) || phase.replace(/_/g, " ");
 
+  if (phase === PHASE_NIGHT) {
+    document.body.classList.add("px-scene-night");
+    document.body.classList.remove("px-scene-day");
+  } else if (phase === PHASE_ACCUSATION || phase === PHASE_LYNCH) {
+    document.body.classList.add("px-scene-day");
+    document.body.classList.remove("px-scene-night");
+  }
+
   // Set Styles
   if (phase === "Night") {
-    els.phase.style.color = "lightskyblue";
-    els.phase.style.textShadow = "0 0 5px #00bcd4, 0 0 10px #00bcd4";
+    els.phase.style.color = "var(--px-moon)";
+    els.phase.style.textShadow = "none";
   } else if (phase === "Accusation") {
-    els.phase.style.color = "white";
-    els.phase.style.textShadow = "0 0 5px #ffb74d, 0 0 10px #ff9800";
+    els.phase.style.color = "var(--px-gold)";
+    els.phase.style.textShadow = "none";
   } else if (phase === "Lynch_Vote") {
-    els.phase.style.color = "white";
-    els.phase.style.textShadow = "0 0 5px #ff5252, 0 0 10px #ff1744";
+    els.phase.style.color = "var(--px-gold)";
+    els.phase.style.textShadow = "none";
   }
 }
 
@@ -1102,7 +1100,7 @@ function showGameOverScreen(data, rematchInfo = {}) {
     // [CHANGED] Translate Role Name
     const roleKey = roleNameKeyFromRole(p.role) || p.role.replace(/ /g, "_");
     const roleName = t({ key: `roles.${roleKey}.name` }) || p.role;
-    const roleSprite = roleKey ? rolePortraitImg(roleKey) : "";
+    const roleSprite = p.role ? rolePortraitImg(p.role) : "";
 
     // [CHANGED] Use a sentence template for "Bob was a Villager"
     // Fallback included if key is missing

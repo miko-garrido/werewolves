@@ -11,17 +11,20 @@
         margin: 0;
         min-height: 100vh;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
         text-align: center;
         color: var(--px-text);
-        padding: calc(var(--px) * 4);
+        padding: 0 0 calc(var(--px) * 4);
         box-sizing: border-box;
         image-rendering: pixelated;
       }
 
       .card {
+        align-self: center;
         width: min(92vw, 440px);
+        margin-top: calc(var(--px) * 4);
         padding: calc(var(--px) * 6) calc(var(--px) * 5) calc(var(--px) * 5);
       }
 
@@ -34,8 +37,8 @@
       }
 
       .join-qr-sun {
-        width: 48px;
-        height: 48px;
+        width: 64px;
+        height: 64px;
         image-rendering: pixelated;
       }
 
@@ -55,7 +58,7 @@
 
       .qr-frame {
         display: inline-block;
-        background: #ffffff;
+        background: var(--px-cream);
         padding: calc(var(--px) * 3);
         border: calc(var(--px) * 2) solid var(--px-ink);
         box-shadow:
@@ -112,16 +115,23 @@
         text-decoration: none;
         margin-top: calc(var(--px) * 2);
       }
+
+      @media (max-width: 768px) {
+        body.px-scene-day {
+          box-sizing: border-box;
+        }
+      }
     </style>
   </head>
   <body class="px-scene-day">
+    <div class="px-skyline" aria-hidden="true"></div>
     <div class="card px-frame">
       <div class="join-qr-header">
         <img
           class="join-qr-sun px-sprite"
           src="/static/pixel/icons/sun.svg"
-          width="48"
-          height="48"
+          width="64"
+          height="64"
           alt=""
           aria-hidden="true"
         />

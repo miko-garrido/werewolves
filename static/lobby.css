@@ -87,11 +87,12 @@ body {
 }
 
 .px-btn:disabled {
-  background-color: var(--px-deep);
-  color: var(--px-ghost);
+  background-color: var(--px-ink);
+  color: var(--px-cream);
   border-color: var(--px-wood);
   cursor: not-allowed;
   box-shadow: none;
+  opacity: 1;
 }
 
 .px-input {
@@ -167,11 +168,15 @@ h4 {
   font-family: var(--px-font);
 }
 
+.lobby-container small {
+  font-size: 12px;
+}
+
 .settings-group h4 {
   border-bottom: calc(var(--px)) solid var(--px-wood);
   padding-bottom: 8px;
   margin-bottom: 15px;
-  color: var(--px-ink);
+  color: var(--px-cream);
 }
 
 .you {
@@ -259,11 +264,12 @@ button:active:not(:disabled) {
 }
 
 button:disabled {
-  background-color: var(--px-deep);
-  color: var(--px-ghost);
+  background-color: var(--px-ink);
+  color: var(--px-cream);
   border-color: var(--px-wood);
   cursor: not-allowed;
   box-shadow: none;
+  opacity: 1;
 }
 
 #add-player-btn {
@@ -409,6 +415,12 @@ button:disabled {
 }
 
 .role-tile .px-sprite {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: none;
+  flex-shrink: 0;
   margin-bottom: var(--px);
 }
 
@@ -503,7 +515,7 @@ button:disabled {
   display: inline-block;
   cursor: help;
   font-size: 12px;
-  color: var(--px-ink);
+  color: var(--px-cream);
 }
 
 .legend-tooltip {
@@ -564,18 +576,18 @@ button:disabled {
 }
 
 #role-summary-container {
-  background-color: var(--px-cream);
+  background-color: var(--px-deep);
   background-image: none;
   padding: 10px;
   margin: 10px 0;
   border: calc(var(--px) * 2) solid var(--px-parchment-dark);
   border-radius: 0;
-  color: var(--px-ink);
+  color: var(--px-cream);
   box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--px-ink);
 }
 
 #role-summary-container strong {
-  color: var(--px-wood);
+  color: var(--px-gold);
 }
 
 /* Refined .settings-group (Uses variables now) */
@@ -597,10 +609,19 @@ button:disabled {
   cursor: pointer;
 }
 
+.settings-group label:has(input[type="checkbox"]) {
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
 .settings-group input[type="checkbox"],
 .settings-group input[type="radio"] {
-  width: 16px;
-  height: 16px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
   accent-color: var(--px-gold);
 }
 
@@ -644,8 +665,11 @@ button.px-btn-danger {
   }
 
   .role-tile {
-    width: 100%;
-    max-width: 100%;
+    box-sizing: border-box;
+    width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+    min-width: 0;
+    flex: 0 0 calc(50% - 8px);
   }
   .role-tooltip,
   .legend-tooltip {
@@ -676,7 +700,8 @@ button.px-btn-danger {
   .source-footer a {
     display: inline;
     white-space: normal;
-    word-break: break-all;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 }
 
@@ -687,8 +712,8 @@ button.px-btn-danger {
   box-sizing: border-box;
   color: var(--px-muted);
   font-size: 12px;
-  word-break: break-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 .source-footer a {
   color: var(--px-gold);
@@ -701,6 +726,7 @@ button.px-btn-danger {
   body.px-scene-night {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
   }
   .lobby-container.px-frame,
   .lobby-container {
@@ -724,10 +750,10 @@ button.px-btn-danger {
   }
   #role-summary-container,
   #role-summary-container * {
-    color: var(--px-ink) !important;
+    color: var(--px-cream) !important;
   }
   #role-summary-text {
-    color: var(--px-ink) !important;
+    color: var(--px-cream) !important;
   }
 }
 
@@ -764,13 +790,18 @@ button.px-btn-danger {
     max-width: 100%;
   }
   .role-tile {
+    box-sizing: border-box !important;
     width: calc(50% - 8px) !important;
+    max-width: calc(50% - 8px) !important;
     min-width: 0 !important;
+    flex: 0 0 calc(50% - 8px) !important;
   }
   #roles-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -778,7 +809,7 @@ button.px-btn-danger {
 /* mobile pixel font scale */
 @media (max-width: 768px) {
   body {
-    font-size: 11px;
+    font-size: 12px;
   }
   .lobby-container h2 {
     font-size: 14px;
@@ -791,11 +822,11 @@ button.px-btn-danger {
     white-space: normal;
   }
   #role-summary-container {
-    font-size: 11px;
+    font-size: 12px;
     overflow-wrap: anywhere;
   }
   #player-list li {
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -839,5 +870,20 @@ button.px-btn-danger {
   }
   .lobby-container.px-frame {
     border-width: 4px;
+  }
+}
+
+/* Prefer spaces. Break a single word only when it is wider than the tile. */
+.role-tile h3,
+.role-tile .role-short-desc,
+.role-tile p {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@media (max-width: 768px) {
+  .role-tile {
+    padding-left: 0;
+    padding-right: 0;
   }
 }

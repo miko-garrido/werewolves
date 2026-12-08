@@ -12,38 +12,50 @@
   flex-shrink: 0;
 }
 
-/* night-sky.svg viewBox 64, drawn at 2× (128px). Stars only, repeated. */
-body.px-scene-night {
-  background-color: var(--px-night);
-  background-image: url("./scenes/night-sky.svg");
-  background-repeat: repeat;
-  background-attachment: fixed;
-  background-size: 128px 128px;
-  image-rendering: pixelated;
-}
-
+/* Ground is the page. The sky is one full-width band. Stars are painted once inside that band. */
+body.px-scene-night,
 body.px-scene-day {
-  background-color: var(--px-sky);
+  background-color: var(--px-moss);
   background-image: none;
   image-rendering: pixelated;
 }
 
 .px-skyline {
-  height: 160px;
+  position: relative;
+  height: 224px;
   width: 100%;
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: 384px 160px;
-  image-rendering: pixelated;
+  overflow: hidden;
   pointer-events: none;
   flex-shrink: 0;
+  background-color: var(--px-sky);
+  background-repeat: no-repeat;
+  background-position: center bottom 40px;
+  background-size: 320px 160px;
+  image-rendering: pixelated;
+}
+
+.px-skyline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  background-color: var(--px-moss);
+  border-top: 4px solid var(--px-leaf);
+  box-sizing: border-box;
 }
 
 body.px-scene-night .px-skyline {
-  background-image: url("./scenes/night-plate.svg");
+  background-color: var(--px-night);
+  background-image: url("./scenes/night-sky.svg"), url("./scenes/night-plate.svg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center top, center bottom 40px;
+  background-size: 960px 640px, 320px 160px;
 }
 
 body.px-scene-day .px-skyline {
+  background-color: var(--px-sky);
   background-image: url("./scenes/day-plate.svg");
 }
 

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Werewolves grimoire</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="@@CSS@@">
+<script src="@@JS@@"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:Amarante;src:url(/_blob/e7d7357a959d71b91bdd1afda63dba46) format('woff2');font-display:swap}
+@font-face{font-family:Fondamento;src:url(/_blob/42359b3cd34b97c774277b3e855579ec) format('woff2');font-display:swap}
+@font-face{font-family:Mansalva;src:url(/_blob/bb7469cb132c091e45405ed6c9d3c258) format('woff2');font-display:swap}
+body{margin:0}
+a{color:#1c1312}a:hover{color:#8a1f17}
+</style>
+</helmet>
+<div class="{{rootClass}}" ref="{{root}}" onPointerMove="{{look}}" style="position: relative; width: 100%; height: 100vh; overflow: clip">
+  <sc-if value="{{live}}" hint-placeholder-val="{{ true }}"><canvas ref="{{canvas}}" aria-hidden="true"></canvas></sc-if>
+  <div class="vig"></div>
+
+  <sc-if value="{{closed}}" hint-placeholder-val="{{ true }}">
+    <button class="hit" type="button" aria-label="Open the book" onClick="{{openBook}}" onPointerEnter="{{hoverOn}}" onPointerLeave="{{hoverOff}}"></button>
+    <button class="openme" type="button" onClick="{{openBook}}" onPointerEnter="{{hoverOn}}" onPointerLeave="{{hoverOff}}">Open the book</button>
+  </sc-if>
+
+  <sc-if value="{{opened}}" hint-placeholder-val="{{ false }}">
+  <div class="{{stageClass}}" ref="{{stage}}" style="{{stageVars}}">
+    <nav aria-label="Book tabs">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button type="button" class="tag" style="{{t.style}}" aria-current="{{t.current}}" onClick="{{t.go}}"><i class="em" style="{{t.icon}}" aria-hidden="true"></i><span>{{t.label}}</span></button>
+      </sc-for>
+      <sc-if value="{{slipTab}}" hint-placeholder-val="{{ false }}"><button type="button" class="sliptab" style="{{slipTab.style}}" onClick="{{slipTab.go}}">{{slipTab.label}}</button></sc-if>
+    </nav>
+
+    <!-- SIGN IN -->
+    <sc-if value="{{is.join}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}} plate" aria-label="Frontispiece"><div class="front" role="img" aria-label="Ink drawing of a werewolf howling on a hill in front of a full moon"></div>
+        <button type="button" class="turnpg onlys" onClick="{{turnR}}">Sign in<i></i></button></section>
+      <section class="{{pr}}"><div class="in" style="justify-content: center">
+        <h1>Join Werewolves Game</h1>
+        <p>The tavern door creaks. Whisper your name before the moon rats you out.</p>
+        <div class="rule" aria-hidden="true"></div>
+        <form onSubmit="{{join}}" style="display: flex; flex-direction: column; gap: 18px">
+          <label class="field"><span>Your name</span><input class="line" type="text" maxlength="20" autocomplete="off" placeholder="Enter your name" value="{{name}}" onChange="{{setName}}"></label>
+          <div class="row" style="align-items: flex-end; gap: 24px">
+            <label class="field grow"><span>Game code</span><input class="line" type="text" autocomplete="off" placeholder="Default W" value="{{code}}" onChange="{{setCode}}"></label>
+            <label class="field grow"><span>Language</span><select class="line" value="{{lang}}" onChange="{{setLang}}"><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="pt">Português</option><option value="fr">Français</option></select></label>
+          </div>
+          <sc-if value="{{error}}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{error}}</p></sc-if>
+          <button type="submit" class="btn solid lg wide">{{t.join}}</button>
+        </form>
+        <p class="soft" style="font-size: 16px">Source code: <a href="https://github.com/davidchilin/werewolves_game">github.com/davidchilin/werewolves_game</a></p>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Cover plate</button></section>
+    </sc-if>
+
+    <!-- LOBBY -->
+    <sc-if value="{{is.lobby}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="row between"><h1>Lobby</h1><span class="soft">{{count}} players</span></div>
+        <ul class="ledger scroll grow">
+          <sc-for list="{{players}}" as="p" hint-placeholder-count="8">
+            <li><span class="num">{{p.i}}</span><span class="nm grow">{{p.name}}</span><sc-if value="{{p.note}}" hint-placeholder-val="{{ false }}"><span class="soft">{{p.note}}</span></sc-if><sc-if value="{{p.other}}" hint-placeholder-val="{{ true }}"><button type="button" class="link" aria-label="{{p.adminLabel}}" onClick="{{p.admin}}">Make admin</button><button type="button" class="link blood" aria-label="{{p.exLabel}}" onClick="{{p.exclude}}">Exclude</button></sc-if></li>
+          </sc-for>
+        </ul>
+        <sc-if value="{{pnp}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" style="align-self: flex-start" onClick="{{addPlayer}}">Add player</button></sc-if>
+        <div class="box"><span class="lab">Role count</span><p class="{{summaryClass}}" style="font-size: 20px">{{summary}}</p></div>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Code and chat<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <div class="row between" style="align-items: flex-end">
+          <div class="row"><span class="cap xl" aria-hidden="true">{{codeCap}}</span><div><span class="lab">Game code</span><h2 style="font-size: 34px">{{gameCode}}</h2></div></div>
+          <button type="button" class="btn onlys" onClick="{{openQr}}">Join QR</button>
+        </div>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="chat"><h2>Lobby Chat</h2>
+          <div class="msgs" aria-live="polite"><sc-for list="{{chat}}" as="m" hint-placeholder-count="3"><p><b>{{m.who}}</b>{{m.text}}</p></sc-for></div>
+          <form class="say" onSubmit="{{send}}"><label class="grow"><input class="line" type="text" autocomplete="off" aria-label="Message" placeholder="Type a message..." value="{{draft}}" onChange="{{setDraft}}"></label><button type="submit" class="btn">Send</button></form>
+        </div>
+        <button type="button" class="btn solid lg wide" disabled="{{cantStart}}" onClick="{{start}}" style="margin-top: 6px">Start Game</button>
+        <sc-if value="{{startNote}}" hint-placeholder-val="{{ false }}"><p class="soft" style="text-align: center">{{startNote}}</p></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Players</button></section>
+    </sc-if>
+
+    <!-- CHARACTERS -->
+    <sc-if value="{{is.cast}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="row between"><h1>Characters</h1><sc-if value="{{canPick}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{randomRoles}}">Select Random Roles</button></sc-if></div>
+        <div class="cast scroll grow" style="align-content: start; padding: 6px 2px">
+          <sc-for list="{{cast}}" as="r" hint-placeholder-count="24">
+            <div class="{{r.cls}}"><button type="button" class="face" aria-pressed="{{r.sel}}" onClick="{{r.show}}"><i class="th" style="{{r.thumb}}" aria-hidden="true"></i><span>{{r.n}}</span></button><sc-if value="{{canPick}}" hint-placeholder-val="{{ true }}"><button type="button" class="pickbox" role="checkbox" aria-checked="{{r.on}}" aria-label="{{r.pickLabel}}" onClick="{{r.toggle}}"><span class="{{r.tick}}"></span></button></sc-if></div>
+          </sc-for>
+        </div>
+        <sc-if value="{{canPick}}" hint-placeholder-val="{{ true }}"><div class="box"><p class="{{summaryClass}}">{{summary}}</p><p class="soft" style="font-size: 17px">Balance {{balance}}. {{balanceNote}}</p></div></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">{{sel.n}}<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <div class="hero"><i class="big" style="{{sel.big}}" role="img" aria-label="{{sel.alt}}"></i>
+          <div><h1>{{sel.n}}</h1><p>{{sel.s}}</p></div></div>
+        <p><span class="cap drop" aria-hidden="true">{{sel.first}}</span>{{sel.rest}}</p>
+        <div class="box" style="margin-top: auto"><div class="stat"><div><span>Side</span><b style="{{sel.teamStyle}}">{{sel.team}}</b></div><div><span>Night order</span><b>{{sel.order}}</b></div><div><span>Balance</span><b>{{sel.rating}}</b></div></div></div>
+        <sc-if value="{{canPick}}" hint-placeholder-val="{{ true }}"><button type="button" class="{{sel.btnCls}}" onClick="{{sel.toggle}}">{{sel.btn}}</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>All characters</button></section>
+    </sc-if>
+
+    <!-- HOUSE RULES -->
+    <sc-if value="{{is.rules}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <h1>House rules</h1>
+        <p class="soft">Only the admin can change these.</p>
+        <div class="rule" aria-hidden="true"></div>
+        <button type="button" role="checkbox" aria-checked="{{m.pnp}}" class="{{m.pnpC}}" onClick="{{m.pnpT}}"><span class="tick"></span><b>Pass-and-Play Mode</b><small>Single device mode. Pauses turns.</small></button>
+        <button type="button" role="checkbox" aria-checked="{{m.solo}}" class="{{m.soloC}}" onClick="{{m.soloT}}"><span class="tick"></span><b>Solo win ends game</b><small>Don't wait for team wins.</small></button>
+        <button type="button" role="checkbox" aria-checked="{{m.pg}}" class="{{m.pgC}}" onClick="{{m.pgT}}"><span class="tick"></span><b>PG Mode</b><small>Family-friendly day prompts.</small></button>
+        <button type="button" role="checkbox" aria-checked="{{m.ghost}}" class="{{m.ghostC}}" onClick="{{m.ghostT}}"><span class="tick"></span><b>Enable Ghost Mode</b><small>Dead can vote...sometimes.</small></button>
+        <div style="flex: 1; display: grid; place-items: center"><i class="em g" style="background-position: 71.43% 0" aria-hidden="true"></i></div>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Timers<i></i></button></section>
+      <section class="{{pr}}"><div class="in air">
+        <div class="row between"><h2 style="font-size: 32px">Timers</h2><i class="em m" style="background-position: 42.86% 0" aria-hidden="true"></i></div>
+        <button type="button" role="checkbox" aria-checked="{{m.noTime}}" class="{{m.noTimeC}}" onClick="{{m.noTimeT}}"><span class="tick"></span><b>Disable Timers</b><small>The candle never burns down.</small></button>
+        <sc-if value="{{m.timed}}" hint-placeholder-val="{{ true }}">
+          <div class="row" style="gap: 22px; align-items: flex-end">
+            <label class="field grow"><span>Night (sec)</span><input class="line" type="number" min="30" value="{{tn}}" onChange="{{setTn}}"></label>
+            <label class="field grow"><span>Accusation (sec)</span><input class="line" type="number" min="30" value="{{ta}}" onChange="{{setTa}}"></label>
+            <label class="field grow"><span>Lynch Vote (sec)</span><input class="line" type="number" min="30" value="{{tl}}" onChange="{{setTl}}"></label>
+          </div>
+          <div class="row between"><p class="soft" style="font-size: 17px">{{timerNote}}</p><button type="button" class="btn" onClick="{{saveTimers}}">Set Timers</button></div>
+        </sc-if>
+        <div class="rule" aria-hidden="true"></div>
+        <form class="row" style="align-items: flex-end; gap: 20px" onSubmit="{{saveCode}}"><label class="field grow"><span>Set New Game Code</span><input class="line" type="text" autocomplete="off" placeholder="New Code" value="{{newCode}}" onChange="{{setNewCode}}"></label><button type="submit" class="btn">Set Code</button></form>
+        <p class="soft" style="font-size: 17px">A new code sends everyone back to sign in.</p>
+        <button type="button" role="checkbox" aria-checked="{{m.adminChat}}" class="{{m.adminChatC}}" onClick="{{m.adminChatT}}"><span class="tick"></span><b>Admin-only chat</b><small>Only you can write in the chat.</small></button>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Game mode</button></section>
+    </sc-if>
+
+    <!-- HOW TO PLAY -->
+    <sc-if value="{{is.guide}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in air">
+        <h1>How to play</h1>
+        <p><span class="cap drop" aria-hidden="true">E</span>veryone is dealt a secret character. Werewolves hunt at night. By day the whole village argues over who they are, then votes.</p>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="row" style="gap: 16px"><i class="th" style="background-position: 0% 0%" aria-hidden="true"></i><div class="grow"><h2>The Village</h2><p>Wins when every Werewolf is gone.</p></div></div>
+        <div class="row" style="gap: 16px"><i class="th" style="background-position: 20% 0%" aria-hidden="true"></i><div class="grow"><h2>The Pack</h2><p>Wins when living Werewolves equal or outnumber everyone else.</p></div></div>
+        <div class="row" style="gap: 16px"><i class="th" style="background-position: 40% 66.67%" aria-hidden="true"></i><div class="grow"><h2>Neutral and solo</h2><p>The Monster, the Fool and others win alone, on their own terms.</p></div></div>
+        <p class="soft">You need at least 4 players. 7 or more is best.</p>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Day and night<i></i></button></section>
+      <section class="{{pr}}"><div class="in air">
+        <h2 style="font-size: 32px; margin-bottom: 8px">From dusk to dusk</h2>
+        <div class="row" style="gap: 18px; align-items: center"><i class="em m" style="background-position: 0% 0" aria-hidden="true"></i><div class="grow"><h2>Night</h2><p>Characters with night powers choose a player in secret. The Werewolves must agree on a victim.</p></div></div>
+        <div class="row" style="gap: 18px; align-items: center"><i class="em m" style="background-position: 14.29% 0" aria-hidden="true"></i><div class="grow"><h2>Accusation</h2><p>Talk it over, then accuse one person. Two tied: no trial. More than two tied: accuse again, once.</p></div></div>
+        <div class="row" style="gap: 18px; align-items: center"><i class="em m" style="background-position: 57.14% 0" aria-hidden="true"></i><div class="grow"><h2>Lynch Vote</h2><p>The most accused stands trial. A majority of Yes votes is needed. No vote counts as No.</p></div></div>
+        <div class="row" style="gap: 18px; align-items: center"><i class="em m" style="background-position: 71.43% 0" aria-hidden="true"></i><div class="grow"><h2>If you die</h2><p>You watch in silence. With Ghost Mode on, ghosts have a 25% chance to accuse and 10% to vote.</p></div></div>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>The three sides</button></section>
+    </sc-if>
+
+    <!-- NIGHT -->
+    <sc-if value="{{is.night}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="scene sh" style="background-position: 0 2%" role="img" aria-label="The village asleep under a full moon"></div>
+        <div class="row between"><h1>Night {{round}}</h1><span class="clock" role="timer">{{clock}}</span></div>
+        <sc-if value="{{nt.ask}}" hint-placeholder-val="{{ true }}">
+          <h2>{{nt.prompt}}</h2>
+          <sc-if value="{{nt.desc}}" hint-placeholder-val="{{ false }}"><p class="soft">{{nt.desc}}</p></sc-if>
+          <sc-if value="{{nt.two}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px"><sc-for list="{{nt.slots}}" as="s" hint-placeholder-count="2"><button type="button" class="{{s.cls}}" aria-pressed="{{s.cur}}" onClick="{{s.use}}"><span class="lab">{{s.label}}</span><span class="v">{{s.value}}</span></button></sc-for></div></sc-if>
+          <sc-if value="{{nt.potions}}" hint-placeholder-val="{{ false }}"><div class="row" style="gap: 16px; flex-wrap: wrap"><sc-for list="{{nt.potions}}" as="s" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{s.on}}" class="row" style="min-height: 44px; gap: 8px" onClick="{{s.use}}"><span class="{{s.tick}}"></span><span>{{s.label}}</span></button></sc-for></div></sc-if>
+          <div class="picks scroll grow" style="align-content: start; padding: 8px 4px 4px 10px"><sc-for list="{{targets}}" as="p" hint-placeholder-count="8"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><span class="{{p.capCls}}" aria-hidden="true">{{p.cap}}</span><span class="nm">{{p.name}}</span><sc-if value="{{p.mark}}" hint-placeholder-val="{{ false }}"><span class="mk">{{p.mark}}</span></sc-if></button></sc-for></div>
+          <sc-if value="{{actErr}}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{actErr}}</p></sc-if>
+          <button type="button" class="btn solid wide" disabled="{{nt.cant}}" onClick="{{nt.submit}}">{{nt.button}}</button>
+        </sc-if>
+        <sc-if value="{{nt.done}}" hint-placeholder-val="{{ false }}"><div class="waiting" role="status"><i class="em g" style="background-position: 42.86% 0" aria-hidden="true"></i><p>{{nt.feedback}}</p><sc-if value="{{nt.vision}}" hint-placeholder-val="{{ false }}"><p class="hand">{{nt.vision}}</p></sc-if><span class="soft">Waiting for others...</span></div></sc-if>
+        <sc-if value="{{isDead}}" hint-placeholder-val="{{ false }}"><div class="waiting" role="status"><i class="em g" style="background-position: 28.57% 0" aria-hidden="true"></i><h1>You are dead</h1><p>You can observe the game in silence.</p></div></sc-if>
+        <sc-if value="{{actor}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn wide" onClick="{{backToHub}}">Done / Back</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Your character<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <div><span class="lab">Your Role</span><h1>{{me.n}}</h1></div>
+        <i class="big mine" style="{{me.big}}" role="img" aria-label="{{me.alt}}"></i>
+        <p>{{me.l}}</p>
+        <div class="row between" style="margin-top: auto"><span>Side: <b style="{{me.teamStyle}}">{{me.team}}</b></span><span class="soft">Keep this page to yourself</span></div>
+        <sc-if value="{{showAdmin}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn onlys" onClick="{{openAdmin}}">Admin Controls</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>The night</button></section>
+    </sc-if>
+
+    <!-- ACCUSATION -->
+    <sc-if value="{{is.day}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="scene sh" style="background-position: 0 50%" role="img" aria-label="The village in the morning sun"></div>
+        <div class="row between"><h1>Accusation</h1><span class="clock" role="timer">{{clock}}</span></div>
+        <p>{{news}}</p>
+        <sc-if value="{{dy.ask}}" hint-placeholder-val="{{ true }}">
+          <h2>Who is the Werewolf? Time for discussion!</h2>
+          <div class="picks scroll grow" style="align-content: start; padding: 8px 4px 4px 10px"><sc-for list="{{targets}}" as="p" hint-placeholder-count="7"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><span class="{{p.capCls}}" aria-hidden="true">{{p.cap}}</span><span class="nm">{{p.name}}</span><sc-if value="{{p.tally}}" hint-placeholder-val="{{ false }}"><span class="tally" role="img" aria-label="{{p.tallyLabel}}"><sc-for list="{{p.tally}}" as="u" hint-placeholder-count="2"><u></u></sc-for></span></sc-if></button></sc-for></div>
+          <button type="button" class="btn solid wide" disabled="{{dy.cant}}" onClick="{{dy.submit}}">Accuse</button>
+        </sc-if>
+        <sc-if value="{{dy.done}}" hint-placeholder-val="{{ false }}"><div class="waiting" role="status"><span class="cap xl" aria-hidden="true">{{dy.cap}}</span><p>{{dy.feedback}}</p><span class="soft">Waiting for others...</span></div></sc-if>
+        <sc-if value="{{isDead}}" hint-placeholder-val="{{ false }}"><div class="waiting" role="status"><i class="em g" style="background-position: 28.57% 0" aria-hidden="true"></i><h1>You are dead</h1><p>{{ghostLine}}</p></div></sc-if>
+        <sc-if value="{{actor}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn wide" onClick="{{backToHub}}">Done / Back</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Sleep and chat<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <div class="row between"><div class="grow"><h2 style="font-size: 30px">Ready for Night?</h2><p>{{sleepNote}}</p></div><i class="em m" style="background-position: 0% 0" aria-hidden="true"></i></div>
+        <button type="button" class="btn wide" disabled="{{slept}}" onClick="{{sleep}}">{{sleepBtn}}</button>
+        <div class="rule" aria-hidden="true"></div>
+        <sc-if value="{{chatOn}}" hint-placeholder-val="{{ true }}"><div class="chat"><h2>{{chatTitle}}</h2>
+          <div class="msgs" aria-live="polite"><sc-for list="{{chat}}" as="m" hint-placeholder-count="3"><p><b>{{m.who}}</b>{{m.text}}</p></sc-for></div>
+          <form class="say" onSubmit="{{send}}"><label class="grow"><input class="line" type="text" autocomplete="off" aria-label="Message" placeholder="Type a message..." value="{{draft}}" onChange="{{setDraft}}"></label><button type="submit" class="btn">Send</button></form></div></sc-if>
+        <sc-if value="{{showAdmin}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn onlys" onClick="{{openAdmin}}">Admin Controls</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Accuse</button></section>
+    </sc-if>
+
+    <!-- LYNCH VOTE -->
+    <sc-if value="{{is.trial}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="scene sh" style="background-position: 0 98%" role="img" aria-label="Villagers with torches and pitchforks outside the houses"></div>
+        <div class="row between"><h1>Lynch Vote</h1><span class="clock" role="timer">{{clock}}</span></div>
+        <div class="waiting">
+          <span class="cap xl" aria-hidden="true">{{tr.cap}}</span>
+          <sc-if value="{{tr.ask}}" hint-placeholder-val="{{ true }}"><h1>Will you lynch {{tr.name}}?</h1><p class="soft" style="font-size: 18px">If you don't vote, it counts as No.</p>
+            <div class="row" style="width: 100%; gap: 26px"><button type="button" class="btn solid lg grow" onClick="{{tr.yes}}">Yes</button><button type="button" class="btn lg grow" onClick="{{tr.no}}">No</button></div></sc-if>
+          <sc-if value="{{tr.done}}" hint-placeholder-val="{{ false }}"><h1>Voted! {{tr.vote}}</h1><p role="status">{{tr.result}}</p></sc-if>
+          <sc-if value="{{isDead}}" hint-placeholder-val="{{ false }}"><h1>{{tr.name}} is on trial</h1><p>{{ghostLine}}</p></sc-if>
+        </div>
+        <sc-if value="{{actor}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn wide" onClick="{{backToHub}}">Done / Back</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Players<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <div class="row between"><h2 style="font-size: 32px">Players</h2><span class="soft">{{aliveCount}} alive</span></div>
+        <ul class="ledger scroll grow"><sc-for list="{{players}}" as="p" hint-placeholder-count="8"><li class="{{p.cls}}"><span class="nm grow">{{p.name}}</span><sc-if value="{{p.was}}" hint-placeholder-val="{{ false }}"><span class="soft">{{p.was}}</span></sc-if><sc-if value="{{p.tally}}" hint-placeholder-val="{{ false }}"><span class="tally" role="img" aria-label="{{p.tallyLabel}}"><sc-for list="{{p.tally}}" as="u" hint-placeholder-count="2"><u></u></sc-for></span></sc-if></li></sc-for></ul>
+        <sc-if value="{{showAdmin}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn onlys" onClick="{{openAdmin}}">Admin Controls</button></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>The vote</button></section>
+    </sc-if>
+
+    <!-- GAME LOG -->
+    <sc-if value="{{is.log}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <h1>Game Log</h1>
+        <ol class="logs scroll grow"><sc-for list="{{log}}" as="e" hint-placeholder-count="6"><li class="{{e.cls}}" style="{{e.st}}"><span>{{e.text}}</span></li></sc-for></ol>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Players<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <div class="row between"><h2 style="font-size: 32px">Players</h2><span class="soft">{{aliveCount}} alive</span></div>
+        <ul class="ledger"><sc-for list="{{players}}" as="p" hint-placeholder-count="8"><li class="{{p.cls}}" style="min-height: 38px"><span class="nm grow">{{p.name}}</span><sc-if value="{{p.was}}" hint-placeholder-val="{{ false }}"><span class="soft">{{p.was}}</span></sc-if></li></sc-for></ul>
+        <sc-if value="{{chatOn}}" hint-placeholder-val="{{ true }}"><div class="chat"><h2>{{chatTitle}}</h2>
+          <div class="msgs"><sc-for list="{{chat}}" as="m" hint-placeholder-count="3"><p><b>{{m.who}}</b>{{m.text}}</p></sc-for></div>
+          <form class="say" onSubmit="{{send}}"><label class="grow"><input class="line" type="text" autocomplete="off" aria-label="Message" placeholder="{{chatHint}}" disabled="{{chatOff}}" value="{{draft}}" onChange="{{setDraft}}"></label><button type="submit" class="btn" disabled="{{chatOff}}">Send</button></form></div></sc-if>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Game log</button></section>
+    </sc-if>
+
+    <!-- PASS AND PLAY -->
+    <sc-if value="{{is.pass}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="row between"><h1>{{hub.title}}</h1><i class="em m" style="{{hub.icon}}" aria-hidden="true"></i></div>
+        <p>Select your name to perform player actions.</p>
+        <div class="picks grow scroll" style="align-content: start; padding: 8px 4px 4px 10px"><sc-for list="{{hub.list}}" as="p" hint-placeholder-count="8"><button type="button" class="pick" disabled="{{p.off}}" onClick="{{p.pick}}"><span class="cap" aria-hidden="true">{{p.cap}}</span><span class="{{p.nm}}">{{p.name}}</span><sc-if value="{{p.note}}" hint-placeholder-val="{{ false }}"><span class="soft" style="margin-left: auto">{{p.note}}</span></sc-if></button></sc-for></div>
+        <button type="button" class="btn wide" onClick="{{askForce}}">Force Next Phase</button>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Game log<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <h2 style="font-size: 32px">Game Log</h2>
+        <ol class="logs scroll grow"><sc-for list="{{publicLog}}" as="e" hint-placeholder-count="4"><li style="{{e.st}}"><span>{{e.text}}</span></li></sc-for></ol>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Players</button></section>
+    </sc-if>
+
+    <!-- GAME OVER -->
+    <sc-if value="{{is.over}}" hint-placeholder-val="{{ false }}">
+      <section class="{{pl}}"><div class="in">
+        <div class="scene sh" style="{{over.scene}}" role="img" aria-label="The village after the game"></div>
+        <h1>{{over.title}}</h1>
+        <p>{{over.reason}}</p>
+        <h2>Final Roles</h2>
+        <ul class="roles2 scroll grow" style="align-content: start"><sc-for list="{{over.list}}" as="p" hint-placeholder-count="8"><li><i class="th s" style="{{p.thumb}}" aria-hidden="true"></i><span class="grow"><span class="{{p.nm}}">{{p.name}}</span><small class="soft">{{p.role}}</small></span><sc-if value="{{p.won}}" hint-placeholder-val="{{ false }}"><em>Won</em></sc-if></li></sc-for></ul>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnR}}">Play again<i></i></button></section>
+      <section class="{{pr}}"><div class="in">
+        <button type="button" class="btn solid lg wide" disabled="{{voted}}" onClick="{{rematch}}">{{rematchBtn}}</button>
+        <p style="text-align: center">{{rematchNote}}</p>
+        <div class="rule" aria-hidden="true"></div>
+        <h2>Game History</h2>
+        <ol class="logs scroll" style="flex: 1 1 0"><sc-for list="{{publicLog}}" as="e" hint-placeholder-count="4"><li style="{{e.st}}"><span>{{e.text}}</span></li></sc-for></ol>
+        <div class="chat"><h2>Post-Game Chat</h2>
+          <div class="msgs"><sc-for list="{{chat}}" as="m" hint-placeholder-count="3"><p><b>{{m.who}}</b>{{m.text}}</p></sc-for></div>
+          <form class="say" onSubmit="{{send}}"><label class="grow"><input class="line" type="text" autocomplete="off" aria-label="Message" placeholder="Type a message..." value="{{draft}}" onChange="{{setDraft}}"></label><button type="submit" class="btn">Send</button></form></div>
+      </div><button type="button" class="turnpg onlys" onClick="{{turnL}}"><i></i>Final roles</button></section>
+    </sc-if>
+
+    <!-- SLIPS -->
+    <sc-if value="{{slip}}" hint-placeholder-val="{{ false }}">
+      <div class="veil" onClick="{{closeSlip}}"></div>
+      <div class="{{slipCls}}" role="dialog" aria-label="{{slip.title}}">
+        <h2 style="font-size: 32px; padding-right: 40px">{{slip.title}}</h2>
+        <sc-if value="{{slip.qr}}" hint-placeholder-val="{{ false }}">
+          <p>Phones on the same Wi-Fi can scan this. Players only need to enter a name.</p>
+          <svg class="qr" viewBox="-1 -1 31 31" role="img" aria-label="QR code to join the game" shape-rendering="crispEdges"><path d="@@QR@@" fill="#1c1312"></path></svg>
+          <p style="text-align: center">Game code <b style="font-family: Amarante, serif; font-weight: 400; font-size: 26px">{{gameCode}}</b><br><span class="hand" style="font-size: 17px">http://127.0.0.1:5000</span></p>
+        </sc-if>
+        <sc-if value="{{slip.admin}}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="btn wide" onClick="{{nextPhase}}">Next Phase</button>
+          <button type="button" class="btn wide" onClick="{{togglePause}}">{{pauseLabel}}</button>
+          <button type="button" role="checkbox" aria-checked="{{m.adminChat}}" class="{{m.adminChatC}}" onClick="{{m.adminChatT}}"><span class="tick"></span><b>Admin-only chat</b><small>Only you can write in the chat.</small></button>
+        </sc-if>
+        <sc-if value="{{slip.text}}" hint-placeholder-val="{{ false }}"><p style="font-size: 22px">{{slip.text}}</p></sc-if>
+        <sc-if value="{{slip.yes}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn solid wide" onClick="{{slip.onYes}}">{{slip.yes}}</button><button type="button" class="btn wide" onClick="{{closeSlip}}">{{slip.no}}</button></sc-if>
+        <button type="button" class="x" aria-label="Close" onClick="{{closeSlip}}"><i></i></button>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"you":{"editor":"enum","default":"Seer","options":["Villager","Werewolf","Seer","Alpha_Werewolf","Bodyguard","Cupid","Demented_Villager","Fool","Honeypot","Hunter","Backlash_Werewolf","Lawyer","Martyr","Mayor","Monster","Prostitute","Random_Seer","Revealer","Serial_Killer","Sorcerer","Tough_Villager","Tough_Werewolf","Wild_Child","Witch"],"section":"Try the game as"},"dead":{"editor":"boolean","default":false,"section":"Try the game as"},"view":{"editor":null,"default":""},"side":{"editor":null,"default":""},"mode":{"editor":null,"default":""},"$preview":{"width":1440,"height":900}}'>
+@@LOGIC@@
+</script>
+</body>
+</html>
